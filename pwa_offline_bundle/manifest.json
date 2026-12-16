@@ -1,0 +1,22 @@
+{
+  "name": "Tự Học Hình Chiếu Vuông Góc - THCS Lê Ngọc Hân",
+  "short_name": "Hình Chiếu 3D",
+  "description": "Ứng dụng tự học 3 hình chiếu vuông góc 2D/3D và trắc nghiệm trực tiếp - Tác giả: Lê Mạnh Cường",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,3610 @@
+<!-- Bản hoàn chỉnh 1 file HTML duy nhất (100% Offline) — Tác giả: Lê Mạnh Cường -->
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vẽ Kỹ Thuật 3 Hình Chiếu Vuông Góc — Tác giả: Lê Mạnh Cường</title>
+    <style>
+        /* =========================================================================
+           HỆ THỐNG THIẾT KẾ & BỐ CỤC CHẠY 100% OFFLINE (KHÔNG PHỤ THUỘC CDN)
+           ========================================================================= */
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-muted: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-soft: #64748b;
+            --border-line: #cbd5e1;
+            --border-light: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --accent-emerald: #059669;
+            --accent-rose: #e11d48;
+            --accent-sky: #0284c7;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+            --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "Consolas", "Courier New", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: var(--font-sans);
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @media (min-width: 1024px) {
+            body {
+                height: 100vh;
+                overflow: hidden;
+            }
+        }
+
+        /* Thanh tiêu đề trên cùng */
+        .app-header {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            z-index: 30;
+            flex-shrink: 0;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+            flex-shrink: 0;
+        }
+
+        .app-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .app-subtitle {
+            margin: 2px 0 0;
+            font-size: 11px;
+            color: var(--text-soft);
+        }
+
+        .author-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #fec7f9;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .offline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ratio-group {
+            display: none;
+            align-items: center;
+            gap: 2px;
+            background: var(--bg-app);
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+            .ratio-group {
+                display: inline-flex;
+            }
+        }
+
+        .ratio-label {
+            padding: 0 6px;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .ratio-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ratio-btn:hover {
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--text-main);
+        }
+
+        .ratio-btn.active {
+            background: var(--bg-surface);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-outline {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border-color: var(--border-line);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-subtle);
+            border-color: #94a3b8;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Không gian làm việc chính (Chế độ Mô phỏng) */
+        .main-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .main-layout {
+                flex-direction: row;
+                overflow: hidden;
+            }
+        }
+
+        /* Cột 1: Bảng điều khiển bên trái */
+        .sidebar {
+            width: 100%;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: 12px 14px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar {
+                width: 300px;
+                border-bottom: none;
+                border-right: 1px solid var(--border-light);
+            }
+        }
+
+        .section-block {
+            margin-bottom: 14px;
+        }
+
+        .section-block:last-child {
+            margin-bottom: 4px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+        }
+
+        .link-reset {
+            border: none;
+            background: none;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+
+        .link-reset:hover {
+            text-decoration: underline;
+        }
+
+        .seg-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            background: var(--bg-app);
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+        }
+
+        .seg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 8px;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            text-align: center;
+        }
+
+        .seg-btn:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-main);
+        }
+
+        .seg-btn.active {
+            background: var(--bg-surface);
+            color: var(--primary);
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .dim-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .dim-item {
+            margin-bottom: 10px;
+        }
+
+        .dim-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .dim-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .dim-label {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .dim-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dim-num {
+            width: 56px;
+            padding: 3px 6px;
+            border: 1px solid var(--border-line);
+            border-radius: 6px;
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--bg-surface);
+        }
+
+        .dim-num:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .dim-unit {
+            font-size: 11px;
+            color: var(--text-soft);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--border-line);
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .chip-toggle {
+            flex: 1;
+            min-width: 110px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .chip-toggle.active {
+            background: var(--primary-soft);
+            border-color: #93c5fd;
+            color: var(--primary);
+        }
+
+        .legend-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .legend-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .legend-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .line-solid {
+            width: 26px;
+            height: 2.5px;
+            background: #0f172a;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .line-dashed {
+            width: 26px;
+            border-bottom: 2px dashed #334155;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .line-center {
+            width: 26px;
+            border-bottom: 1.5px dashed #e11d48;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* Khu vực hiển thị 2D + Resizer + 3D */
+        .workspace-split {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .workspace-split {
+                flex-direction: row;
+            }
+        }
+
+        /* Khung 2D (40% mặc định) */
+        .panel-2d {
+            flex-basis: 40%;
+            min-width: 260px;
+            min-height: 410px;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        @media (min-width: 1024px) {
+            .panel-2d {
+                min-height: 0;
+                border-bottom: none;
+            }
+        }
+
+        .sub-toolbar {
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-surface);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .sub-title-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sub-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .pill-std {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+        }
+
+        /* Thanh Zoom kiểu Google Sheets */
+        .sheet-zoom-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-app);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 2px 6px;
+        }
+
+        .zoom-btn {
+            width: 20px;
+            height: 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-btn:hover {
+            background: var(--bg-surface);
+        }
+
+        .zoom-slider {
+            width: 68px !important;
+            height: 4px !important;
+        }
+
+        .zoom-percent {
+            width: 34px;
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .zoom-fit-btn {
+            border: 1px solid var(--border-line);
+            background: var(--bg-surface);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .zoom-fit-btn:hover {
+            background: var(--primary-soft);
+        }
+
+        .viewport-2d {
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background-color: #f8fafc;
+            background-image:
+                linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+                linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 18px 18px;
+            position: relative;
+        }
+
+        .svg-zoom-stage {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-origin: center center;
+            transition: transform 0.08s ease-out;
+        }
+
+        #cadSvg {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            aspect-ratio: 840 / 620;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 3px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Thanh kéo chia cột */
+        .col-resizer {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .col-resizer {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 8px;
+                background: #e2e8f0;
+                cursor: col-resize;
+                flex-shrink: 0;
+                transition: background-color 0.15s ease;
+                z-index: 20;
+            }
+
+            .col-resizer:hover,
+            .col-resizer.dragging {
+                background: #2563eb;
+            }
+
+            .col-resizer::after {
+                content: "";
+                height: 34px;
+                border-left: 1px dotted #64748b;
+                border-right: 1px dotted #64748b;
+            }
+
+            .col-resizer:hover::after,
+            .col-resizer.dragging::after {
+                border-color: #ffffff;
+            }
+        }
+
+        /* Khung Mô hình vật thể 3D nội bộ */
+        .panel-3d {
+            flex: 1;
+            min-width: 280px;
+            min-height: 430px;
+            display: flex;
+            flex-direction: column;
+            background: #090d16;
+            color: #f8fafc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 1024px) {
+            .panel-3d {
+                min-height: 0;
+            }
+        }
+
+        .toolbar-3d {
+            background: rgba(15, 23, 42, 0.94);
+            border-bottom: 1px solid #1e293b;
+            padding: 6px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            display: inline-block;
+        }
+
+        .badge-3d-share {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .controls-3d {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .btn-3d {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .btn-3d:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .btn-3d.active {
+            background: rgba(14, 165, 233, 0.25);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.65);
+        }
+
+        .btn-3d-reset {
+            background: rgba(37, 99, 235, 0.22);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+        }
+
+        .btn-3d-reset:hover {
+            background: rgba(37, 99, 235, 0.36);
+        }
+
+        .legend-3d-overlay {
+            position: absolute;
+            top: 48px;
+            left: 12px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid rgba(71, 85, 105, 0.75);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 11px;
+            color: #e2e8f0;
+            pointer-events: none;
+        }
+
+        .legend-3d-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 4px;
+        }
+
+        .legend-3d-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .swatch {
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .canvas-3d-wrap {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .canvas-3d-wrap:active {
+            cursor: grabbing;
+        }
+
+        #model3DCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .footer-3d-bar {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        .hint-3d {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            color: #cbd5e1;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .vol-3d {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 60;
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            display: none;
+        }
+
+        /* =========================================================================
+           CHUYỂN CHẾ ĐỘ & GIAO DIỆN TRẮC NGHIỆM TRỰC TIẾP
+           ========================================================================= */
+        .mode-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .mode-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .mode-tab:hover {
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .mode-tab.active {
+            background: #ffffff;
+            color: #2563eb;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+
+        .mode-tab-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #f59e0b;
+            display: inline-block;
+        }
+
+        .quiz-score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 11px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .quiz-workspace {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            min-height: 0;
+            background: var(--bg-app);
+            padding: 12px;
+            gap: 12px;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 1024px) {
+            .quiz-workspace {
+                flex-direction: row;
+                overflow: hidden;
+            }
+        }
+
+        .quiz-col-left {
+            flex: 1.15;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 460px;
+        }
+
+        .quiz-col-right {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow-y: auto;
+            padding: 14px 16px;
+        }
+
+        .quiz-config-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 9px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-cfg-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .quiz-select {
+            border: 1px solid var(--border-line);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quiz-stage-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #090d16;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            min-height: 360px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-stage-toolbar {
+            background: rgba(15, 23, 42, 0.94);
+            border-bottom: 1px solid #1e293b;
+            padding: 7px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #f8fafc;
+        }
+
+        .quiz-stage-body {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        #quiz3DWrap {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #quiz3DWrap:active {
+            cursor: grabbing;
+        }
+
+        #quiz3DCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        #quiz2DWrap {
+            width: 100%;
+            height: 100%;
+            background: #f8fafc;
+            background-image:
+                linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+                linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 16px 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        #quiz2DSvg {
+            width: 100%;
+            height: 100%;
+            max-width: 620px;
+            max-height: 450px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-progress-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .quiz-progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #0ea5e9);
+            width: 10%;
+            transition: width 0.25s ease;
+        }
+
+        .quiz-type-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            margin-bottom: 6px;
+        }
+
+        .quiz-question-text {
+            margin: 0 0 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-option-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            min-height: 128px;
+            text-align: center;
+        }
+
+        .quiz-option-card:hover:not(.locked) {
+            border-color: #60a5fa;
+            background: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        .quiz-option-card.locked {
+            cursor: default;
+        }
+
+        .quiz-option-card.correct {
+            border-color: #10b981;
+            background: #ecfdf5;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+        }
+
+        .quiz-option-card.wrong {
+            border-color: #f43f5e;
+            background: #fff1f2;
+            box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.16);
+        }
+
+        .quiz-opt-letter {
+            position: absolute;
+            top: 7px;
+            left: 8px;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #334155;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-option-card.correct .quiz-opt-letter {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .quiz-option-card.wrong .quiz-opt-letter {
+            background: #f43f5e;
+            color: #ffffff;
+        }
+
+        .quiz-opt-svg {
+            width: 100%;
+            max-width: 170px;
+            height: 112px;
+            display: block;
+        }
+
+        .quiz-opt-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 10px;
+        }
+
+        .quiz-opt-desc {
+            font-size: 11.5px;
+            color: #475569;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .quiz-explain-box {
+            display: none;
+            border-radius: 10px;
+            padding: 11px 13px;
+            margin-top: auto;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .quiz-explain-box.is-correct {
+            border-color: #6ee7b7;
+            background: #ecfdf5;
+        }
+
+        .quiz-explain-box.is-wrong {
+            border-color: #fda4af;
+            background: #f2f1ff;
+        }
+
+        .quiz-explain-title {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .quiz-explain-text {
+            font-size: 12.5px;
+            color: #363355;
+            line-height: 1.45;
+            margin: 0 0 10px;
+        }
+
+        .quiz-explain-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .quiz-summary-panel {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-summary-hero {
+            background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .quiz-summary-score {
+            font-family: var(--font-mono);
+            font-size: 30px;
+            font-weight: 800;
+            color: #1d4ed8;
+            margin: 4px 0;
+        }
+
+        .quiz-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .quiz-history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- THANH TIÊU ĐỀ CHÍNH -->
+    <header class="app-header">
+        <div class="brand-box">
+            <div class="brand-logo" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="app-title">TỰ HỌC HÌNH CHIẾU VUÔNG GÓC</h1>
+                <p class="app-subtitle">App tự học nội bộ dành cho học sinh trường THCS Lê Ngọc Hân &amp; Trắc nghiệm
+                    trực tiếp</p>
+            </div>
+            <span class="author-badge"><b>Tác giả: LÊ MẠNH CƯỜNG</b> - Trường THCS Lê Ngọc Hân</span>
+            <span class="offline-badge">● Chạy 100% Offline</span>
+        </div>
+
+        <!-- THANH CHUYỂN CHẾ ĐỘ: MÔ PHỎNG 2D/3D | TRẮC NGHIỆM TRỰC TIẾP -->
+        <div class="mode-switcher" role="tablist" aria-label="Chế độ làm việc">
+            <button type="button" id="tabModeSim" class="mode-tab active" onclick="switchAppMode('sim')">
+                <span>Mô phỏng 2D / 3D</span>
+            </button>
+            <button type="button" id="tabModeQuiz" class="mode-tab" onclick="switchAppMode('quiz')">
+                <span class="mode-tab-dot"></span>
+                <span>Trắc nghiệm trực tiếp</span>
+            </button>
+        </div>
+
+        <!-- CÔNG CỤ HEADER CHO CHẾ ĐỘ MÔ PHỎNG -->
+        <div id="simHeaderActions" class="header-actions">
+            <div class="ratio-group">
+                <span class="ratio-label">Tỷ lệ 2D/3D:</span>
+                <button type="button" class="ratio-btn" data-ratio="35" onclick="setSplitRatio(35)">35% / 65%</button>
+                <button type="button" class="ratio-btn active" id="btnRatio40" data-ratio="40"
+                    onclick="setSplitRatio(40)">40% / 60%</button>
+                <button type="button" class="ratio-btn" data-ratio="50" onclick="setSplitRatio(50)">50% / 50%</button>
+            </div>
+
+            <button type="button" class="btn btn-outline" onclick="exportSVG()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Xuất SVG</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" onclick="exportPNG()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Xuất PNG</span>
+            </button>
+        </div>
+
+        <!-- CÔNG CỤ HEADER CHO CHẾ ĐỘ TRẮC NGHIỆM -->
+        <div id="quizHeaderActions" class="header-actions" style="display:none;">
+            <span id="headerQuizScore" class="quiz-score-pill">Điểm: 0 / 0</span>
+            <button type="button" class="btn btn-primary" onclick="startNewQuiz()">
+                <span>↻ Tạo đề mới</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="toastBox" class="toast-box"></div>
+
+    <!-- =========================================================================
+         CHẾ ĐỘ 1: MÔ PHỎNG 2D / 3D TƯƠNG TÁC
+         ========================================================================= -->
+    <main id="simWorkspace" class="main-layout">
+        <!-- CỘT ĐIỀU KHIỂN THÔNG SỐ -->
+        <aside class="sidebar">
+            <!-- 1. Chọn khối hình học -->
+            <section class="section-block">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="dot" style="background:#2563eb;"></span>
+                        <h2 class="section-title">1. Chọn khối hình học</h2>
+                    </div>
+                </div>
+                <div class="seg-grid">
+                    <button type="button" class="seg-btn active" data-shape="box">Hộp chữ nhật</button>
+                    <button type="button" class="seg-btn" data-shape="cylinder">Khối trụ tròn</button>
+                    <button type="button" class="seg-btn" data-shape="polyhedron">Khối đa diện</button>
+                    <button type="button" class="seg-btn" data-shape="sphere">Khối cầu</button>
+                </div>
+            </section>
+
+            <!-- 2. Biến thể & đặc điểm -->
+            <section class="section-block">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="dot" style="background:#d97706;"></span>
+                        <h2 class="section-title">2. Biến thể &amp; Đặc điểm</h2>
+                    </div>
+                </div>
+                <div id="variantContainer" class="seg-grid"></div>
+            </section>
+
+            <!-- 3. Thông số kích thước (mm) -->
+            <section class="section-block">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="dot" style="background:#4f46e5;"></span>
+                        <h2 class="section-title">3. Kích thước (mm)</h2>
+                    </div>
+                    <button type="button" class="link-reset" onclick="resetDimensions()">Mặc định</button>
+                </div>
+                <div id="dimensionControls" class="dim-box"></div>
+            </section>
+
+            <!-- 4. Phương pháp chiếu vuông góc -->
+            <section class="section-block">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="dot" style="background:#059669;"></span>
+                        <h2 class="section-title">4. Phương pháp chiếu</h2>
+                    </div>
+                </div>
+                <div class="seg-grid">
+                    <button type="button" id="btnProjFirst" class="seg-btn active" onclick="setProjection('first')">
+                        <span>Góc I (TCVN/ISO)</span>
+                    </button>
+                    <button type="button" id="btnProjThird" class="seg-btn" onclick="setProjection('third')">
+                        <span>Góc III (ANSI)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 5. Tùy chọn hiển thị bản vẽ 2D -->
+            <section class="section-block">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="dot" style="background:#0284c7;"></span>
+                        <h2 class="section-title">5. Hiển thị bản vẽ 2D</h2>
+                    </div>
+                </div>
+                <div class="toggle-row">
+                    <button type="button" id="btnToggleGuides" class="chip-toggle active"
+                        onclick="toggleOption('showGuides')">
+                        ✓ Đường gióng 45°
+                    </button>
+                    <button type="button" id="btnToggleDims" class="chip-toggle active"
+                        onclick="toggleOption('showDims')">
+                        ✓ Ghi kích thước
+                    </button>
+                </div>
+            </section>
+
+            <!-- Chú thích quy ước nét vẽ -->
+            <section class="legend-box">
+                <div class="legend-title">Quy ước nét vẽ TCVN 8-20:2002</div>
+                <div class="legend-row">
+                    <span class="line-solid"></span>
+                    <span>Nét liền đậm: Cạnh thấy, đường bao</span>
+                </div>
+                <div class="legend-row">
+                    <span class="line-dashed"></span>
+                    <span>Nét đứt mảnh: Cạnh khuất, lỗ/rãnh khuất</span>
+                </div>
+                <div class="legend-row">
+                    <span class="line-center"></span>
+                    <span>Nét gạch chấm mảnh: Đường tâm, trục</span>
+                </div>
+            </section>
+        </aside>
+
+        <!-- KHU VỰC 2D + THANH KÉO CHIA CỘT + 3D -->
+        <div id="workspaceSplit" class="workspace-split">
+            <!-- BẢN VẼ 03 HÌNH CHIẾU VUÔNG GÓC (40% MẶC ĐỊNH) -->
+            <section id="panel2D" class="panel-2d">
+                <div class="sub-toolbar">
+                    <div class="sub-title-group">
+                        <span class="sub-title">03 HÌNH CHIẾU (2D)</span>
+                        <span id="badgeStandard" class="pill-std">TCVN / ISO (Góc I)</span>
+                    </div>
+
+                    <div class="sheet-zoom-bar" title="Kéo thanh trượt hoặc giữ Ctrl + lăn chuột để thu phóng">
+                        <button type="button" class="zoom-btn" onclick="adjustZoom(-10)" title="Thu nhỏ">−</button>
+                        <input type="range" id="zoomSlider" class="zoom-slider" min="40" max="150" step="5" value="95"
+                            oninput="setZoom(this.value)">
+                        <button type="button" class="zoom-btn" onclick="adjustZoom(10)" title="Phóng to">+</button>
+                        <span id="zoomLabel" class="zoom-percent">95%</span>
+                        <button type="button" class="zoom-fit-btn" onclick="setZoom(95)" title="Vừa khung">Vừa</button>
+                    </div>
+                </div>
+
+                <div id="viewport2D" class="viewport-2d">
+                    <div id="svgZoomStage" class="svg-zoom-stage">
+                        <svg id="cadSvg" viewBox="0 0 840 620" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THANH KÉO CHIA CỘT -->
+            <div id="colResizer" class="col-resizer" title="Kéo trái/phải để đổi tỷ lệ khung 2D và 3D"></div>
+
+            <!-- MÔ HÌNH VẬT THỂ 3D NỘI BỘ (60% MẶC ĐỊNH) -->
+            <section id="panel3D" class="panel-3d">
+                <div class="toolbar-3d">
+                    <div class="sub-title-group">
+                        <span class="status-dot"></span>
+                        <span class="sub-title" style="color:#f8fafc;">MÔ HÌNH VẬT THỂ 3D</span>
+                        <span id="splitPercentBadge" class="badge-3d-share">60%</span>
+                    </div>
+                    <div class="controls-3d">
+                        <button type="button" class="btn-3d" onclick="animateCameraTo('front')"
+                            title="Nhìn theo Hướng A (Hình chiếu đứng)">Đứng A</button>
+                        <button type="button" class="btn-3d" onclick="animateCameraTo('top')"
+                            title="Nhìn theo Hướng B (Hình chiếu bằng)">Bằng B</button>
+                        <button type="button" class="btn-3d" onclick="animateCameraTo('side')"
+                            title="Nhìn theo Hướng C (Hình chiếu cạnh)">Cạnh C</button>
+                        <button type="button" class="btn-3d btn-3d-reset" onclick="animateCameraTo('iso')"
+                            title="Góc nhìn trục đo chuẩn">Trục đo</button>
+                        <button type="button" id="btnXray" class="btn-3d" onclick="toggleXray()"
+                            title="Bật chế độ trong suốt để quan sát cạnh khuất bên trong">X-Ray</button>
+                        <button type="button" class="btn-3d" onclick="zoom3D(1.15)"
+                            title="Phóng to vật thể 3D">+</button>
+                        <button type="button" class="btn-3d" onclick="zoom3D(0.87)"
+                            title="Thu nhỏ vật thể 3D">−</button>
+                    </div>
+                </div>
+
+                <div class="legend-3d-overlay">
+                    <div class="legend-3d-item">
+                        <span class="swatch" style="background:#f43f5e;"></span>
+                        <span>Hướng A: <strong>Hình chiếu đứng</strong></span>
+                    </div>
+                    <div class="legend-3d-item">
+                        <span class="swatch" style="background:#10b981;"></span>
+                        <span>Hướng B: <strong>Hình chiếu bằng</strong></span>
+                    </div>
+                    <div class="legend-3d-item">
+                        <span class="swatch" style="background:#38bdf8;"></span>
+                        <span id="arrowCLabel">Hướng C: <strong>Hình chiếu cạnh (Từ trái)</strong></span>
+                    </div>
+                </div>
+
+                <div id="canvas3DWrap" class="canvas-3d-wrap">
+                    <canvas id="model3DCanvas"></canvas>
+                </div>
+
+                <div class="footer-3d-bar">
+                    <div class="hint-3d">Kéo chuột / chạm để xoay 360° • Cuộn chuột để thu phóng • Tác giả: Lê Mạnh
+                        Cường-THCS Lê Ngọc Hân</div>
+                    <div id="volumeBadge" class="vol-3d">V = 420.0 cm³</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================================
+         CHẾ ĐỘ 2: TRẮC NGHIỆM TRỰC TIẾP (TỰ SINH CÂU HỎI & ĐỐI CHIẾU 3D)
+         ========================================================================= -->
+    <main id="quizWorkspace" class="quiz-workspace">
+        <!-- CỘT TRÁI: CẤU HÌNH ĐỀ & KHUNG TRỰC QUAN 3D / 2D -->
+        <div class="quiz-col-left">
+            <div class="quiz-config-bar">
+                <label class="quiz-cfg-group">
+                    <span>Số câu:</span>
+                    <select id="quizCountSel" class="quiz-select" onchange="startNewQuiz()">
+                        <option value="5">5 câu</option>
+                        <option value="10" selected>10 câu</option>
+                        <option value="15">15 câu</option>
+                    </select>
+                </label>
+
+                <label class="quiz-cfg-group">
+                    <span>Mức độ:</span>
+                    <select id="quizLevelSel" class="quiz-select" onchange="startNewQuiz()">
+                        <option value="basic">Cơ bản (Khối nguyên)</option>
+                        <option value="advanced">Nâng cao (Khuyết / Lỗ / Rãnh)</option>
+                        <option value="all" selected>Tổng hợp</option>
+                    </select>
+                </label>
+
+                <label class="quiz-cfg-group">
+                    <span>Chuẩn chiếu:</span>
+                    <select id="quizProjSel" class="quiz-select" onchange="startNewQuiz()">
+                        <option value="first" selected>TCVN / ISO (Góc I)</option>
+                        <option value="third">ANSI (Góc III)</option>
+                    </select>
+                </label>
+
+                <button type="button" class="btn btn-primary" style="margin-left:auto;" onclick="startNewQuiz()">Bắt đầu
+                    / Tạo đề mới</button>
+            </div>
+
+            <div class="quiz-stage-card">
+                <div class="quiz-stage-toolbar">
+                    <div class="sub-title-group">
+                        <span class="status-dot"></span>
+                        <span id="quizStageTitle" class="sub-title" style="color:#f8fafc;">QUAN SÁT MÔ HÌNH 3D</span>
+                    </div>
+                    <div class="controls-3d">
+                        <button type="button" id="btnQuizView2D" class="btn-3d" style="display:none;"
+                            onclick="setQuizStageView('2d')">Đề bài 2D</button>
+                        <button type="button" id="btnQuizView3D" class="btn-3d" style="display:none;"
+                            onclick="setQuizStageView('3d')">Đối chiếu 3D</button>
+                        <button type="button" id="btnQuizIso" class="btn-3d btn-3d-reset"
+                            onclick="animateQuizCameraTo('iso')">Trục đo</button>
+                        <button type="button" id="btnQuizXray" class="btn-3d" onclick="toggleQuizXray()">X-Ray</button>
+                    </div>
+                </div>
+
+                <div class="quiz-stage-body">
+                    <div id="quiz3DWrap">
+                        <canvas id="quiz3DCanvas"></canvas>
+                        <div class="footer-3d-bar">
+                            <div id="quiz3DHint" class="hint-3d">Kéo chuột / chạm để xoay 360° • Quan sát kỹ mũi tên
+                                hướng chiếu đang hỏi</div>
+                        </div>
+                    </div>
+
+                    <div id="quiz2DWrap">
+                        <svg id="quiz2DSvg" viewBox="0 0 560 410" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI: CÂU HỎI, 4 PHƯƠNG ÁN A/B/C/D & GIẢI THÍCH -->
+        <div class="quiz-col-right">
+            <div id="quizPlayPanel" style="display:flex;flex-direction:column;height:100%;">
+                <div class="quiz-progress-row">
+                    <span id="quizCounterLabel" style="color:#1d4ed8;">Câu 1 / 10</span>
+                    <span id="quizStatsLabel" style="color:#475569;font-family:var(--font-mono);">Đúng: 0 • Sai:
+                        0</span>
+                </div>
+                <div class="quiz-progress-track">
+                    <div id="quizProgressFill" class="quiz-progress-fill"></div>
+                </div>
+
+                <div>
+                    <span id="quizTypeBadge" class="quiz-type-badge">Dạng 1 • 3D → Hình chiếu</span>
+                    <h2 id="quizQuestionText" class="quiz-question-text">Đang khởi tạo câu hỏi...</h2>
+                </div>
+
+                <div id="quizOptionsGrid" class="quiz-options-grid"></div>
+
+                <div id="quizExplainBox" class="quiz-explain-box">
+                    <div id="quizExplainTitle" class="quiz-explain-title"></div>
+                    <p id="quizExplainText" class="quiz-explain-text"></p>
+                    <div class="quiz-explain-actions">
+                        <button type="button" id="btnQuizInspect3D" class="btn btn-outline" onclick="inspectQuiz3D()">
+                            🔍 Soi 3D theo đúng hướng chiếu
+                        </button>
+                        <button type="button" id="btnQuizNext" class="btn btn-primary" onclick="nextQuizQuestion()">
+                            Câu tiếp theo →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH TỔNG KẾT -->
+            <div id="quizSummaryPanel" class="quiz-summary-panel">
+                <div class="quiz-summary-hero">
+                    <div style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;">Kết quả bài trắc
+                        nghiệm</div>
+                    <div id="summaryScoreText" class="quiz-summary-score">0 / 10</div>
+                    <div id="summaryRankText" style="font-size:14px;font-weight:700;color:#059669;"></div>
+                </div>
+                <div style="font-size:12px;font-weight:700;color:#334155;">Chi tiết từng câu đã làm:</div>
+                <div id="summaryHistoryList" class="quiz-history-list"></div>
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+                    <button type="button" class="btn btn-outline" onclick="switchAppMode('sim')">Quay lại Mô phỏng
+                        2D/3D</button>
+                    <button type="button" class="btn btn-primary" onclick="startNewQuiz()">↻ Tạo bộ đề mới</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* =========================================================================
+           1. TRẠNG THÁI ỨNG DỤNG & CẤU HÌNH HÌNH HỌC
+           ========================================================================= */
+        const state = {
+            mode: 'sim', // 'sim' | 'quiz'
+            shape: 'box',
+            variant: 'solid',
+            projection: 'first', // 'first' = TCVN/ISO (Góc I), 'third' = ANSI (Góc III)
+            zoom2D: 95,
+            split2DPercent: 40,
+            showGuides: true,
+            showDims: true,
+            xray3D: false,
+            dims: {
+                L: 100,
+                W: 60,
+                H: 70,
+                D: 80,
+                d: 36,
+                a: 45
+            }
+        };
+
+        const SHAPE_VARIANTS = {
+            box: [
+                { id: 'solid', label: 'Khối nguyên' },
+                { id: 'step', label: 'Bậc khuyết' },
+                { id: 'chamfer', label: 'Vát góc' },
+                { id: 'hiddenSlot', label: 'Rãnh khuất đáy' }
+            ],
+            cylinder: [
+                { id: 'solid', label: 'Trụ đặc' },
+                { id: 'hollow', label: 'Lỗ xuyên tâm' }
+            ],
+            polyhedron: [
+                { id: 'hexPrism', label: 'Lăng trụ lục giác' },
+                { id: 'sqPyramid', label: 'Chóp tứ giác đều' },
+                { id: 'hexPyramid', label: 'Chóp lục giác đều' }
+            ],
+            sphere: [
+                { id: 'solid', label: 'Cầu nguyên (SØ)' },
+                { id: 'flatTop', label: 'Vát phẳng chỏm' }
+            ]
+        };
+
+        const SHAPE_TITLES = {
+            box: {
+                solid: 'KHỐI HỘP CHỮ NHẬT',
+                step: 'KHỐI HỘP BẬC KHUYẾT',
+                chamfer: 'KHỐI HỘP VÁT GÓC',
+                hiddenSlot: 'KHỐI HỘP RÃNH KHUẤT ĐÁY'
+            },
+            cylinder: {
+                solid: 'KHỐI TRỤ TRÒN ĐẶC',
+                hollow: 'KHỐI TRỤ CÓ LỖ XUYÊN'
+            },
+            polyhedron: {
+                hexPrism: 'LĂNG TRỤ LỤC GIÁC ĐỀU',
+                sqPyramid: 'HÌNH CHÓP TỨ GIÁC ĐỀU',
+                hexPyramid: 'HÌNH CHÓP LỤC GIÁC ĐỀU'
+            },
+            sphere: {
+                solid: 'KHỐI CẦU TRÒN',
+                flatTop: 'KHỐI CẦU VÁT CHỎM'
+            }
+        };
+
+        // Tỷ lệ cắt đồng bộ 100% giữa 2D, 3D và công thức thể tích
+        const RATIOS = {
+            stepX: 0.55,
+            stepY: 0.45,
+            chamferX: 0.32,
+            chamferY: 0.38,
+            slotW: 0.36,
+            slotH: 0.35,
+            sphereFlatHeight: 0.85
+        };
+
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            box.textContent = message;
+            box.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.style.display = 'none';
+            }, 2400);
+        }
+
+        /* =========================================================================
+           2. ĐIỀU KHIỂN GIAO DIỆN, ZOOM 2D & THANH KÉO CHIA CỘT
+           ========================================================================= */
+        function initUI() {
+            document.querySelectorAll('.seg-btn[data-shape]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.shape = btn.dataset.shape;
+                    state.variant = SHAPE_VARIANTS[state.shape][0].id;
+                    updateShapeButtonsUI();
+                    renderVariantButtons();
+                    renderDimensionInputs();
+                    updateAll();
+                });
+            });
+
+            const viewport2D = document.getElementById('viewport2D');
+            viewport2D.addEventListener('wheel', (e) => {
+                if (e.ctrlKey || e.metaKey) {
+                    e.preventDefault();
+                    adjustZoom(e.deltaY < 0 ? 5 : -5);
+                }
+            }, { passive: false });
+
+            initColumnResizer();
+            updateShapeButtonsUI();
+            renderVariantButtons();
+            renderDimensionInputs();
+            setZoom(state.zoom2D);
+        }
+
+        function initColumnResizer() {
+            const resizer = document.getElementById('colResizer');
+            const workspace = document.getElementById('workspaceSplit');
+            let dragging = false;
+
+            resizer.addEventListener('mousedown', (e) => {
+                dragging = true;
+                resizer.classList.add('dragging');
+                document.body.style.cursor = 'col-resize';
+                e.preventDefault();
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                const rect = workspace.getBoundingClientRect();
+                let pct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+                pct = Math.max(25, Math.min(65, pct));
+                applySplitRatio(pct);
+                resize3DCanvas();
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!dragging) return;
+                dragging = false;
+                resizer.classList.remove('dragging');
+                document.body.style.cursor = '';
+                resize3DCanvas();
+            });
+        }
+
+        function setSplitRatio(pct) {
+            applySplitRatio(pct);
+            document.querySelectorAll('.ratio-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.ratio, 10) === pct);
+            });
+            resize3DCanvas();
+            showToast(`Tỷ lệ khung: 2D (${pct}%) • 3D (${100 - pct}%)`);
+        }
+
+        function applySplitRatio(pct) {
+            state.split2DPercent = pct;
+            document.getElementById('panel2D').style.flexBasis = `${pct}%`;
+            document.getElementById('splitPercentBadge').textContent = `${100 - pct}%`;
+        }
+
+        function setZoom(val) {
+            state.zoom2D = Math.max(40, Math.min(150, parseInt(val, 10) || 95));
+            document.getElementById('zoomSlider').value = state.zoom2D;
+            document.getElementById('zoomLabel').textContent = `${state.zoom2D}%`;
+            document.getElementById('svgZoomStage').style.transform = `scale(${state.zoom2D / 100})`;
+        }
+
+        function adjustZoom(delta) {
+            setZoom(state.zoom2D + delta);
+        }
+
+        function updateShapeButtonsUI() {
+            document.querySelectorAll('.seg-btn[data-shape]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.shape === state.shape);
+            });
+        }
+
+        function renderVariantButtons() {
+            const container = document.getElementById('variantContainer');
+            const list = SHAPE_VARIANTS[state.shape];
+            container.innerHTML = list.map(item => {
+                const active = item.id === state.variant ? 'active' : '';
+                return `<button type="button" class="seg-btn ${active}" onclick="selectVariant('${item.id}')">${item.label}</button>`;
+            }).join('');
+        }
+
+        function selectVariant(variantId) {
+            state.variant = variantId;
+            renderVariantButtons();
+            renderDimensionInputs();
+            updateAll();
+        }
+
+        function getActiveFields() {
+            if (state.shape === 'box') {
+                return [
+                    { key: 'L', label: 'Chiều dài (L)', min: 40, max: 160 },
+                    { key: 'W', label: 'Chiều rộng / Sâu (W)', min: 30, max: 130 },
+                    { key: 'H', label: 'Chiều cao (H)', min: 30, max: 140 }
+                ];
+            }
+            if (state.shape === 'cylinder') {
+                const fields = [
+                    { key: 'D', label: 'Đường kính đáy (ØD)', min: 36, max: 130 },
+                    { key: 'H', label: 'Chiều cao trụ (H)', min: 30, max: 150 }
+                ];
+                if (state.variant === 'hollow') {
+                    const maxHole = Math.max(16, state.dims.D - 16);
+                    if (state.dims.d > maxHole) state.dims.d = maxHole;
+                    fields.push({ key: 'd', label: 'Đường kính lỗ (Ød)', min: 12, max: maxHole });
+                }
+                return fields;
+            }
+            if (state.shape === 'polyhedron') {
+                return [
+                    { key: 'a', label: 'Cạnh đáy đều (a)', min: 25, max: 75 },
+                    { key: 'H', label: 'Chiều cao khối (H)', min: 35, max: 150 }
+                ];
+            }
+            return [{ key: 'D', label: 'Đường kính cầu (SØD)', min: 45, max: 140 }];
+        }
+
+        function renderDimensionInputs() {
+            const container = document.getElementById('dimensionControls');
+            const fields = getActiveFields();
+            container.innerHTML = fields.map(f => `
+                <div class="dim-item">
+                    <div class="dim-top">
+                        <span class="dim-label">${f.label}</span>
+                        <div class="dim-input-wrap">
+                            <input type="number" id="num_${f.key}" class="dim-num" min="${f.min}" max="${f.max}" value="${state.dims[f.key]}"
+                                onchange="updateDimValue('${f.key}', this.value, ${f.min}, ${f.max})">
+                            <span class="dim-unit">mm</span>
+                        </div>
+                    </div>
+                    <input type="range" id="rng_${f.key}" min="${f.min}" max="${f.max}" value="${state.dims[f.key]}"
+                        oninput="updateDimValue('${f.key}', this.value, ${f.min}, ${f.max})">
+                </div>
+            `).join('');
+        }
+
+        // Cập nhật giá trị không vẽ lại DOM giúp kéo thanh trượt mượt 100%
+        function updateDimValue(key, rawVal, min, max) {
+            let v = parseInt(rawVal, 10);
+            if (isNaN(v)) v = min;
+            v = Math.max(min, Math.min(max, v));
+            state.dims[key] = v;
+
+            const numEl = document.getElementById(`num_${key}`);
+            const rngEl = document.getElementById(`rng_${key}`);
+            if (numEl) numEl.value = v;
+            if (rngEl) rngEl.value = v;
+
+            if (state.shape === 'cylinder' && state.variant === 'hollow' && key === 'D') {
+                const maxHole = Math.max(16, v - 16);
+                const holeNum = document.getElementById('num_d');
+                const holeRng = document.getElementById('rng_d');
+                if (holeNum) holeNum.max = maxHole;
+                if (holeRng) holeRng.max = maxHole;
+                if (state.dims.d > maxHole) {
+                    state.dims.d = maxHole;
+                    if (holeNum) holeNum.value = maxHole;
+                    if (holeRng) holeRng.value = maxHole;
+                }
+            }
+            updateAll();
+        }
+
+        function resetDimensions() {
+            state.dims = { L: 100, W: 60, H: 70, D: 80, d: 36, a: 45 };
+            renderDimensionInputs();
+            updateAll();
+            showToast('Đã khôi phục kích thước mặc định');
+        }
+
+        function setProjection(mode) {
+            state.projection = mode;
+            const isFirst = mode === 'first';
+            document.getElementById('btnProjFirst').classList.toggle('active', isFirst);
+            document.getElementById('btnProjThird').classList.toggle('active', !isFirst);
+            document.getElementById('badgeStandard').textContent = isFirst ? 'TCVN / ISO (Góc I)' : 'ANSI (Góc III)';
+            document.getElementById('arrowCLabel').innerHTML = isFirst
+                ? 'Hướng C: <strong>Hình chiếu cạnh (Từ trái)</strong>'
+                : 'Hướng C: <strong>Hình chiếu cạnh (Từ phải)</strong>';
+            updateAll();
+        }
+
+        function toggleOption(optKey) {
+            state[optKey] = !state[optKey];
+            const btnGuides = document.getElementById('btnToggleGuides');
+            const btnDims = document.getElementById('btnToggleDims');
+            btnGuides.classList.toggle('active', state.showGuides);
+            btnGuides.textContent = (state.showGuides ? '✓ ' : '') + 'Đường gióng 45°';
+            btnDims.classList.toggle('active', state.showDims);
+            btnDims.textContent = (state.showDims ? '✓ ' : '') + 'Ghi kích thước';
+            render2DDrawing();
+        }
+
+        function toggleXray() {
+            state.xray3D = !state.xray3D;
+            document.getElementById('btnXray').classList.toggle('active', state.xray3D);
+            render3DInternal();
+            showToast(state.xray3D ? 'Đã bật chế độ X-Ray (Nhìn xuyên cạnh khuất)' : 'Đã tắt chế độ X-Ray');
+        }
+
+        /* =========================================================================
+           3. DỰNG BẢN VẼ 03 HÌNH CHIẾU VUÔNG GÓC 2D (SVG CHUẨN KỸ THUẬT)
+           ========================================================================= */
+        function getBoundingBox(shape, variant, dims) {
+            const { L, W, H, D, d, a } = dims;
+            if (shape === 'cylinder') {
+                return {
+                    boxL: D, boxW: D, boxH: H,
+                    dimSummary: variant === 'hollow' ? `Ø${D} / Ø${d} × H${H}` : `Ø${D} × H${H}`
+                };
+            }
+            if (shape === 'polyhedron') {
+                if (variant === 'sqPyramid') {
+                    return { boxL: a, boxW: a, boxH: H, dimSummary: `a${a} × H${H}` };
+                }
+                return { boxL: 2 * a, boxW: +(a * Math.sqrt(3)).toFixed(2), boxH: H, dimSummary: `a${a} × H${H}` };
+            }
+            if (shape === 'sphere') {
+                const effH = variant === 'flatTop' ? Math.round(D * RATIOS.sphereFlatHeight) : D;
+                return {
+                    boxL: D, boxW: D, boxH: effH,
+                    dimSummary: variant === 'flatTop' ? `SØ${D} (H${effH})` : `SØ${D}`
+                };
+            }
+            return { boxL: L, boxW: W, boxH: H, dimSummary: `${L} × ${W} × ${H}` };
+        }
+
+        // Hàm vẽ hình học của 1 hình chiếu cụ thể (dùng chung cho Bản vẽ 2D chính & Câu hỏi Trắc nghiệm)
+        function drawOrthoViewParts(shape, variant, projection, view, dims, x, y, pL, pW, pH, mod = 'normal') {
+            const isFirst = projection === 'first';
+            const { D, d } = dims;
+            const parts = [];
+            const vis = (dp) => `<path d="${dp}" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>`;
+            const hid = (dp) => `<path d="${dp}" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" stroke-linejoin="round"/>`;
+            const ctr = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e11d48" stroke-width="1.1" stroke-dasharray="12,3,2,3"/>`;
+
+            const strokeLine = (dp, isHidden) => {
+                if (mod === 'noHidden' && isHidden) return '';
+                if (mod === 'hiddenAsSolid' && isHidden) return vis(dp);
+                if (mod === 'solidAsHidden' && !isHidden) return hid(dp);
+                return isHidden ? hid(dp) : vis(dp);
+            };
+
+            if (shape === 'box') {
+                if (variant === 'solid') {
+                    if (view === 'front') {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-pL} Z`));
+                        if (mod === 'extraSolidLine') parts.push(vis(`M ${x + pL * 0.5} ${y} v ${pH}`));
+                        if (mod === 'extraDashedLine') parts.push(hid(`M ${x} ${y + pH * 0.45} h ${pL}`));
+                        if (mod === 'extraDiag') parts.push(vis(`M ${x} ${y} L ${x + pL} ${y + pH}`));
+                    } else if (view === 'top') {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pW} h ${-pL} Z`));
+                        if (mod === 'extraSolidLine') parts.push(vis(`M ${x + pL * 0.55} ${y} v ${pW}`));
+                        if (mod === 'extraDashedLine') parts.push(hid(`M ${x + pL * 0.32} ${y} v ${pW} M ${x + pL * 0.68} ${y} v ${pW}`));
+                        if (mod === 'extraDiag') parts.push(vis(`M ${x} ${y} L ${x + pL} ${y + pW} M ${x + pL} ${y} L ${x} ${y + pW}`));
+                    } else {
+                        parts.push(vis(`M ${x} ${y} h ${pW} v ${pH} h ${-pW} Z`));
+                        if (mod === 'extraSolidLine') parts.push(vis(`M ${x} ${y + pH * 0.45} h ${pW}`));
+                        if (mod === 'extraDashedLine') parts.push(hid(`M ${x} ${y + pH * 0.45} h ${pW}`));
+                        if (mod === 'extraDiag') parts.push(vis(`M ${x} ${y} L ${x + pW} ${y + pH}`));
+                    }
+                } else if (variant === 'step') {
+                    const stepX = pL * RATIOS.stepX;
+                    const stepY = pH * RATIOS.stepY;
+                    if (view === 'front') {
+                        if (mod === 'flipX') {
+                            parts.push(vis(`M ${x + pL - stepX} ${y} h ${stepX} v ${pH} h ${-pL} v ${-(pH - stepY)} h ${pL - stepX} Z`));
+                        } else if (mod === 'noHidden') {
+                            parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-pL} Z`));
+                        } else if (mod === 'extraDashedLine') {
+                            parts.push(vis(`M ${x} ${y} h ${stepX} v ${stepY} h ${pL - stepX} v ${pH - stepY} h ${-pL} Z`));
+                            parts.push(hid(`M ${x} ${y + stepY} h ${stepX}`));
+                        } else {
+                            parts.push(vis(`M ${x} ${y} h ${stepX} v ${stepY} h ${pL - stepX} v ${pH - stepY} h ${-pL} Z`));
+                        }
+                    } else if (view === 'top') {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pW} h ${-pL} Z`));
+                        const lx = mod === 'flipX' ? x + pL - stepX : x + stepX;
+                        if (mod !== 'noHidden') parts.push(strokeLine(`M ${lx} ${y} v ${pW}`, false));
+                    } else {
+                        parts.push(vis(`M ${x} ${y} h ${pW} v ${pH} h ${-pW} Z`));
+                        const isHid = isFirst;
+                        parts.push(strokeLine(`M ${x} ${y + stepY} h ${pW}`, isHid));
+                    }
+                } else if (variant === 'chamfer') {
+                    const cx = pL * RATIOS.chamferX;
+                    const cy = pH * RATIOS.chamferY;
+                    if (view === 'front') {
+                        if (mod === 'flipX') {
+                            parts.push(vis(`M ${x + cx} ${y} h ${pL - cx} v ${pH} h ${-pL} v ${-(pH - cy)} Z`));
+                        } else if (mod === 'noHidden') {
+                            parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-pL} Z`));
+                        } else {
+                            parts.push(vis(`M ${x} ${y} h ${pL - cx} l ${cx} ${cy} v ${pH - cy} h ${-pL} Z`));
+                        }
+                    } else if (view === 'top') {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pW} h ${-pL} Z`));
+                        const lx = mod === 'flipX' ? x + cx : x + pL - cx;
+                        if (mod !== 'noHidden') parts.push(strokeLine(`M ${lx} ${y} v ${pW}`, false));
+                    } else {
+                        parts.push(vis(`M ${x} ${y} h ${pW} v ${pH} h ${-pW} Z`));
+                        const isHid = isFirst;
+                        parts.push(strokeLine(`M ${x} ${y + cy} h ${pW}`, isHid));
+                    }
+                } else if (variant === 'hiddenSlot') {
+                    const slotW = pL * RATIOS.slotW;
+                    const slotH = pH * RATIOS.slotH;
+                    const slotX = (pL - slotW) / 2;
+                    if (view === 'front') {
+                        if (mod === 'slotDashed') {
+                            parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-pL} Z`));
+                            parts.push(hid(`M ${x + slotX} ${y + pH} v ${-slotH} h ${slotW} v ${slotH}`));
+                        } else if (mod === 'slotTop') {
+                            parts.push(vis(`M ${x} ${y} h ${slotX} v ${slotH} h ${slotW} v ${-slotH} h ${slotX} v ${pH} h ${-pL} Z`));
+                        } else if (mod === 'noHidden') {
+                            parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-pL} Z`));
+                        } else {
+                            parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-slotX} v ${-slotH} h ${-slotW} v ${slotH} h ${-slotX} Z`));
+                        }
+                        parts.push(ctr(x + pL / 2, y - 8, x + pL / 2, y + pH + 8));
+                    } else if (view === 'top') {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pW} h ${-pL} Z`));
+                        parts.push(strokeLine(`M ${x + slotX} ${y} v ${pW} M ${x + slotX + slotW} ${y} v ${pW}`, true));
+                        parts.push(ctr(x + pL / 2, y - 8, x + pL / 2, y + pW + 8));
+                    } else {
+                        parts.push(vis(`M ${x} ${y} h ${pW} v ${pH} h ${-pW} Z`));
+                        parts.push(strokeLine(`M ${x} ${y + pH - slotH} h ${pW}`, true));
+                    }
+                }
+            } else if (shape === 'cylinder') {
+                const rOut = pL / 2;
+                const rIn = (d / D) * rOut;
+                if (view === 'front' || view === 'side') {
+                    const ww = view === 'front' ? pL : pW;
+                    parts.push(vis(`M ${x} ${y} h ${ww} v ${pH} h ${-ww} Z`));
+                    parts.push(ctr(x + ww / 2, y - 8, x + ww / 2, y + pH + 8));
+                    if (variant === 'hollow') {
+                        parts.push(strokeLine(`M ${x + ww / 2 - rIn} ${y} v ${pH} M ${x + ww / 2 + rIn} ${y} v ${pH}`, true));
+                    } else if (mod === 'extraDashedLine') {
+                        parts.push(hid(`M ${x + ww * 0.28} ${y} v ${pH} M ${x + ww * 0.72} ${y} v ${pH}`));
+                    } else if (mod === 'extraSolidLine') {
+                        parts.push(vis(`M ${x + ww * 0.25} ${y} v ${pH} M ${x + ww * 0.75} ${y} v ${pH}`));
+                    }
+                } else {
+                    const cx = x + rOut, cy = y + rOut;
+                    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rOut}" fill="none" stroke="#0f172a" stroke-width="2.3"/>`);
+                    parts.push(ctr(cx - rOut - 8, cy, cx + rOut + 8, cy));
+                    parts.push(ctr(cx, cy - rOut - 8, cx, cy + rOut + 8));
+                    if (variant === 'hollow') {
+                        if (mod === 'innerDashed') {
+                            parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>`);
+                        } else if (mod !== 'noInner') {
+                            parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`);
+                        }
+                    } else if (mod === 'extraCircle') {
+                        parts.push(`<circle cx="${cx}" cy="${cy}" r="${rOut * 0.45}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`);
+                    }
+                }
+            } else if (shape === 'polyhedron') {
+                if (variant === 'hexPrism') {
+                    const qL = pL * 0.25;
+                    if (view === 'front') {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pH} h ${-pL} Z`));
+                        if (mod === 'singleMid') parts.push(vis(`M ${x + pL / 2} ${y} v ${pH}`));
+                        else if (mod !== 'noHidden') parts.push(strokeLine(`M ${x + qL} ${y} v ${pH} M ${x + pL - qL} ${y} v ${pH}`, false));
+                        parts.push(ctr(x + pL / 2, y - 8, x + pL / 2, y + pH + 8));
+                    } else if (view === 'side') {
+                        parts.push(vis(`M ${x} ${y} h ${pW} v ${pH} h ${-pW} Z`));
+                        if (mod === 'twoLines') parts.push(vis(`M ${x + pW * 0.25} ${y} v ${pH} M ${x + pW * 0.75} ${y} v ${pH}`));
+                        else if (mod !== 'noHidden') parts.push(strokeLine(`M ${x + pW / 2} ${y} v ${pH}`, false));
+                        parts.push(ctr(x + pW / 2, y - 8, x + pW / 2, y + pH + 8));
+                    } else {
+                        parts.push(vis(`M ${x} ${y + pW / 2} L ${x + qL} ${y} L ${x + pL - qL} ${y} L ${x + pL} ${y + pW / 2} L ${x + pL - qL} ${y + pW} L ${x + qL} ${y + pW} Z`));
+                        if (mod === 'extraDiags') {
+                            parts.push(vis(`M ${x} ${y + pW / 2} L ${x + pL} ${y + pW / 2} M ${x + qL} ${y} L ${x + pL - qL} ${y + pW} M ${x + pL - qL} ${y} L ${x + qL} ${y + pW}`));
+                        }
+                        parts.push(ctr(x - 8, y + pW / 2, x + pL + 8, y + pW / 2));
+                        parts.push(ctr(x + pL / 2, y - 8, x + pL / 2, y + pW + 8));
+                    }
+                } else if (variant === 'sqPyramid') {
+                    if (view === 'front' || view === 'side') {
+                        const ww = view === 'front' ? pL : pW;
+                        if (mod === 'wrongRect') {
+                            parts.push(vis(`M ${x} ${y} h ${ww} v ${pH} h ${-ww} Z`));
+                        } else {
+                            parts.push(vis(`M ${x + ww / 2} ${y} L ${x + ww} ${y + pH} L ${x} ${y + pH} Z`));
+                            if (mod === 'extraMid') parts.push(vis(`M ${x + ww / 2} ${y} v ${pH}`));
+                        }
+                        parts.push(ctr(x + ww / 2, y - 8, x + ww / 2, y + pH + 8));
+                    } else {
+                        parts.push(vis(`M ${x} ${y} h ${pL} v ${pW} h ${-pL} Z`));
+                        if (mod !== 'noHidden') {
+                            parts.push(strokeLine(`M ${x} ${y} L ${x + pL} ${y + pW} M ${x + pL} ${y} L ${x} ${y + pW}`, false));
+                        }
+                        parts.push(ctr(x - 8, y + pW / 2, x + pL + 8, y + pW / 2));
+                        parts.push(ctr(x + pL / 2, y - 8, x + pL / 2, y + pW + 8));
+                    }
+                } else if (variant === 'hexPyramid') {
+                    const qL = pL * 0.25;
+                    if (view === 'front') {
+                        const apex = x + pL / 2;
+                        parts.push(vis(`M ${apex} ${y} L ${x + pL} ${y + pH} L ${x} ${y + pH} Z`));
+                        if (mod === 'singleMid') parts.push(vis(`M ${apex} ${y} L ${apex} ${y + pH}`));
+                        else if (mod !== 'noHidden') parts.push(strokeLine(`M ${apex} ${y} L ${x + qL} ${y + pH} M ${apex} ${y} L ${x + pL - qL} ${y + pH}`, false));
+                        parts.push(ctr(apex, y - 8, apex, y + pH + 8));
+                    } else if (view === 'side') {
+                        const apex = x + pW / 2;
+                        parts.push(vis(`M ${apex} ${y} L ${x + pW} ${y + pH} L ${x} ${y + pH} Z`));
+                        if (mod !== 'noHidden') parts.push(strokeLine(`M ${apex} ${y} L ${apex} ${y + pH}`, false));
+                        parts.push(ctr(apex, y - 8, apex, y + pH + 8));
+                    } else {
+                        const cx = x + pL / 2, cy = y + pW / 2;
+                        parts.push(vis(`M ${x} ${cy} L ${x + qL} ${y} L ${x + pL - qL} ${y} L ${x + pL} ${cy} L ${x + pL - qL} ${y + pW} L ${x + qL} ${y + pW} Z`));
+                        if (mod !== 'noHidden') {
+                            parts.push(strokeLine(`M ${x} ${cy} L ${x + pL} ${cy} M ${x + qL} ${y} L ${x + pL - qL} ${y + pW} M ${x + pL - qL} ${y} L ${x + qL} ${y + pW}`, false));
+                        }
+                        parts.push(ctr(x - 8, cy, x + pL + 8, cy));
+                        parts.push(ctr(cx, y - 8, cx, y + pW + 8));
+                    }
+                }
+            } else if (shape === 'sphere') {
+                const R = pL / 2;
+                if (view === 'top') {
+                    const tCx = x + R, tCy = y + R;
+                    parts.push(`<circle cx="${tCx}" cy="${tCy}" r="${R}" fill="none" stroke="#0f172a" stroke-width="2.3"/>`);
+                    if (variant === 'flatTop') {
+                        const cutDy = pH - R;
+                        const halfChord = Math.sqrt(Math.max(0, R * R - cutDy * cutDy));
+                        if (mod === 'innerDashed') {
+                            parts.push(`<circle cx="${tCx}" cy="${tCy}" r="${halfChord}" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>`);
+                        } else if (mod !== 'noInner') {
+                            parts.push(`<circle cx="${tCx}" cy="${tCy}" r="${halfChord}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`);
+                        }
+                    } else if (mod === 'extraCircle') {
+                        parts.push(`<circle cx="${tCx}" cy="${tCy}" r="${R * 0.52}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`);
+                    }
+                    parts.push(ctr(tCx - R - 8, tCy, tCx + R + 8, tCy));
+                    parts.push(ctr(tCx, tCy - R - 8, tCx, tCy + R + 8));
+                } else {
+                    const cX = x + R, cY = y + pH - R;
+                    if (variant === 'solid' || mod === 'fullCircle') {
+                        parts.push(`<circle cx="${cX}" cy="${cY}" r="${R}" fill="none" stroke="#0f172a" stroke-width="2.3"/>`);
+                        if (mod === 'extraSolidLine') parts.push(vis(`M ${cX - R} ${cY} h ${2 * R}`));
+                    } else {
+                        const cutDy = pH - R;
+                        const halfChord = Math.sqrt(Math.max(0, R * R - cutDy * cutDy));
+                        parts.push(vis(`M ${cX - halfChord} ${y} L ${cX + halfChord} ${y} A ${R} ${R} 0 1 1 ${cX - halfChord} ${y} Z`));
+                    }
+                    parts.push(ctr(x - 8, cY, x + pL + 8, cY));
+                    parts.push(ctr(cX, y - 8, cX, y + pH + 8));
+                }
+            }
+            return parts.join('\n');
+        }
+
+        function render2DDrawing() {
+            const svg = document.getElementById('cadSvg');
+            const isFirst = state.projection === 'first';
+            const { L, W, H, D, d, a } = state.dims;
+            const { boxL, boxW, boxH, dimSummary } = getBoundingBox(state.shape, state.variant, state.dims);
+
+            const gap = 58;
+            const rawScale = Math.min(510 / (boxL + boxW), 355 / (boxH + boxW));
+            let scaleLabel = '1:1';
+            if (rawScale >= 1.8) scaleLabel = '2:1';
+            else if (rawScale >= 1.35) scaleLabel = '1.5:1';
+            else if (rawScale >= 0.85) scaleLabel = '1:1';
+            else scaleLabel = '1:1.5';
+
+            const s = rawScale * 0.86;
+            const pL = boxL * s;
+            const pW = boxW * s;
+            const pH = boxH * s;
+
+            const totalW = pL + gap + pW;
+            const totalH = pH + gap + pW;
+            const startX = (800 - totalW) / 2 + 24;
+            const startY = (512 - totalH) / 2 + 34;
+
+            let frontX, frontY, topX, topY, sideX, sideY;
+            if (isFirst) {
+                frontX = startX; frontY = startY;
+                sideX = startX + pL + gap; sideY = startY;
+                topX = startX; topY = startY + pH + gap;
+            } else {
+                topX = startX; topY = startY;
+                frontX = startX; frontY = startY + pW + gap;
+                sideX = startX + pL + gap; sideY = startY + pW + gap;
+            }
+
+            const parts = [];
+            parts.push(`
+                <defs>
+                    <marker id="arrStart" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 10 1.5 L 0 5 L 10 8.5 z" fill="#0284c7"/>
+                    </marker>
+                    <marker id="arrEnd" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7"/>
+                    </marker>
+                </defs>
+                <rect x="14" y="14" width="812" height="592" fill="none" stroke="#334155" stroke-width="1"/>
+                <rect x="20" y="20" width="800" height="580" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+            `);
+
+            // Đường gióng liên hệ & phân giác 45° chuẩn xác cho cả Góc I và Góc III
+            if (state.showGuides) {
+                parts.push(`<g stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4,3">`);
+                if (isFirst) {
+                    parts.push(`<line x1="${frontX + pL}" y1="${frontY}" x2="${sideX}" y2="${sideY}"/>`);
+                    parts.push(`<line x1="${frontX + pL}" y1="${frontY + pH}" x2="${sideX}" y2="${sideY + pH}"/>`);
+                    parts.push(`<line x1="${frontX}" y1="${frontY + pH}" x2="${topX}" y2="${topY}"/>`);
+                    parts.push(`<line x1="${frontX + pL}" y1="${frontY + pH}" x2="${topX + pL}" y2="${topY}"/>`);
+                    parts.push(`<line x1="${sideX - 18}" y1="${topY - 18}" x2="${sideX + pW + 16}" y2="${topY + pW + 16}" stroke="#0284c7" stroke-width="1.15" stroke-dasharray="6,3"/>`);
+                    parts.push(`<text x="${sideX + pW * 0.55 + 8}" y="${topY + pW * 0.55 - 6}" fill="#0284c7" font-size="10" font-weight="700" font-family="Consolas, monospace">45°</text>`);
+                    parts.push(`<line x1="${topX + pL}" y1="${topY}" x2="${sideX}" y2="${topY}"/>`);
+                    parts.push(`<line x1="${topX + pL}" y1="${topY + pW}" x2="${sideX + pW}" y2="${topY + pW}"/>`);
+                    parts.push(`<line x1="${sideX}" y1="${sideY + pH}" x2="${sideX}" y2="${topY}"/>`);
+                    parts.push(`<line x1="${sideX + pW}" y1="${sideY + pH}" x2="${sideX + pW}" y2="${topY + pW}"/>`);
+                } else {
+                    parts.push(`<line x1="${topX}" y1="${topY + pW}" x2="${frontX}" y2="${frontY}"/>`);
+                    parts.push(`<line x1="${topX + pL}" y1="${topY + pW}" x2="${frontX + pL}" y2="${frontY}"/>`);
+                    parts.push(`<line x1="${frontX + pL}" y1="${frontY}" x2="${sideX}" y2="${sideY}"/>`);
+                    parts.push(`<line x1="${frontX + pL}" y1="${frontY + pH}" x2="${sideX}" y2="${sideY + pH}"/>`);
+                    parts.push(`<line x1="${sideX - 18}" y1="${topY + pW + 18}" x2="${sideX + pW + 16}" y2="${topY - 16}" stroke="#0284c7" stroke-width="1.15" stroke-dasharray="6,3"/>`);
+                    parts.push(`<text x="${sideX + pW * 0.52 + 8}" y="${topY + pW * 0.48 + 12}" fill="#0284c7" font-size="10" font-weight="700" font-family="Consolas, monospace">45°</text>`);
+                    parts.push(`<line x1="${topX + pL}" y1="${topY + pW}" x2="${sideX}" y2="${topY + pW}"/>`);
+                    parts.push(`<line x1="${topX + pL}" y1="${topY}" x2="${sideX + pW}" y2="${topY}"/>`);
+                    parts.push(`<line x1="${sideX}" y1="${topY + pW}" x2="${sideX}" y2="${sideY}"/>`);
+                    parts.push(`<line x1="${sideX + pW}" y1="${topY}" x2="${sideX + pW}" y2="${sideY}"/>`);
+                }
+                parts.push(`</g>`);
+            }
+
+            // Vẽ 03 hình chiếu
+            parts.push(drawOrthoViewParts(state.shape, state.variant, state.projection, 'front', state.dims, frontX, frontY, pL, pW, pH));
+            parts.push(drawOrthoViewParts(state.shape, state.variant, state.projection, 'top', state.dims, topX, topY, pL, pW, pH));
+            parts.push(drawOrthoViewParts(state.shape, state.variant, state.projection, 'side', state.dims, sideX, sideY, pL, pW, pH));
+
+            // Nhãn tên 3 hình chiếu
+            const frontLabelY = isFirst ? frontY - 12 : frontY + pH + 38;
+            const sideLabelY = isFirst ? sideY - 12 : sideY + pH + 18;
+            const topLabelY = isFirst ? topY + pW + 18 : topY - 12;
+
+            parts.push(`
+                <text x="${frontX + pL / 2}" y="${frontLabelY}" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">HÌNH CHIẾU ĐỨNG (A)</text>
+                <text x="${sideX + pW / 2}" y="${sideLabelY}" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="700">HÌNH CHIẾU CẠNH (C)</text>
+                <text x="${topX + pL / 2}" y="${topLabelY}" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">HÌNH CHIẾU BẰNG (B)</text>
+            `);
+
+            // Ghi kích thước kỹ thuật
+            if (state.showDims) {
+                const drawDimH = (x1, x2, y, txt, extDir = -1) => {
+                    const mid = (x1 + x2) / 2;
+                    return `
+                        <g stroke="#0284c7" stroke-width="1">
+                            <line x1="${x1}" y1="${y + extDir * 16}" x2="${x1}" y2="${y - extDir * 4}"/>
+                            <line x1="${x2}" y1="${y + extDir * 16}" x2="${x2}" y2="${y - extDir * 4}"/>
+                            <line x1="${x1 + 2}" y1="${y}" x2="${x2 - 2}" y2="${y}" marker-start="url(#arrStart)" marker-end="url(#arrEnd)"/>
+                        </g>
+                        <rect x="${mid - 26}" y="${y - 14}" width="52" height="13" fill="#ffffff" opacity="0.92"/>
+                        <text x="${mid}" y="${y - 4}" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700" font-family="Consolas, monospace">${txt}</text>
+                    `;
+                };
+
+                const drawDimV = (x, y1, y2, txt) => {
+                    const mid = (y1 + y2) / 2;
+                    return `
+                        <g stroke="#0284c7" stroke-width="1">
+                            <line x1="${x - 4}" y1="${y1}" x2="${x + 16}" y2="${y1}"/>
+                            <line x1="${x - 4}" y1="${y2}" x2="${x + 16}" y2="${y2}"/>
+                            <line x1="${x}" y1="${y1 + 2}" x2="${x}" y2="${y2 - 2}" marker-start="url(#arrStart)" marker-end="url(#arrEnd)"/>
+                        </g>
+                        <text x="${x - 5}" y="${mid}" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700" font-family="Consolas, monospace" transform="rotate(-90 ${x - 5} ${mid})">${txt}</text>
+                    `;
+                };
+
+                let labelL = `L=${L}`, labelH = `H=${H}`;
+                if (state.shape === 'cylinder') {
+                    labelL = `Ø${D}`; labelH = `H=${H}`;
+                } else if (state.shape === 'polyhedron') {
+                    labelL = state.variant === 'sqPyramid' ? `a=${a}` : `2a=${2 * a}`; labelH = `H=${H}`;
+                } else if (state.shape === 'sphere') {
+                    labelL = `SØ${D}`; labelH = state.variant === 'flatTop' ? `H=${boxH}` : `SØ${D}`;
+                }
+
+                parts.push(drawDimH(frontX, frontX + pL, frontY + pH + 20, labelL, -1));
+                parts.push(drawDimV(frontX - 20, frontY, frontY + pH, labelH));
+                if (state.shape === 'box') {
+                    parts.push(drawDimV(topX - 20, topY, topY + pW, `W=${W}`));
+                } else if (state.shape === 'cylinder' && state.variant === 'hollow') {
+                    const rOut = pL / 2, rIn = (d / D) * rOut;
+                    const holeDimY = isFirst ? frontY - 28 : topY - 28;
+                    const holeDimX = isFirst ? frontX : topX;
+                    parts.push(drawDimH(holeDimX + rOut - rIn, holeDimX + rOut + rIn, holeDimY, `Ø${d}`, 1));
+                }
+            }
+
+            // Khung tên chuẩn góc dưới-phải kèm ký hiệu phương pháp chiếu ISO / ANSI
+            const tbX = 445, tbY = 524, tbW = 375, tbH = 76;
+            const titleStr = SHAPE_TITLES[state.shape][state.variant];
+            const stdStr = isFirst ? 'TCVN/ISO' : 'ANSI (III)';
+            const symX = tbX + 335, symY = tbY + 56;
+            const projSymbol = isFirst
+                ? `
+                    <polygon points="${symX - 22},${symY - 7} ${symX - 6},${symY - 4} ${symX - 6},${symY + 4} ${symX - 22},${symY + 7}" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="${symX + 10}" cy="${symY}" r="7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="${symX + 10}" cy="${symY}" r="3.5" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                    <line x1="${symX - 26}" y1="${symY}" x2="${symX + 20}" y2="${symY}" stroke="#e11d48" stroke-width="0.7" stroke-dasharray="4,2,1,2"/>
+                    <line x1="${symX + 10}" y1="${symY - 10}" x2="${symX + 10}" y2="${symY + 10}" stroke="#e11d48" stroke-width="0.7" stroke-dasharray="4,2,1,2"/>
+                `
+                : `
+                    <circle cx="${symX - 14}" cy="${symY}" r="7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="${symX - 14}" cy="${symY}" r="3.5" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                    <polygon points="${symX + 2},${symY - 4} ${symX + 18},${symY - 7} ${symX + 18},${symY + 7} ${symX + 2},${symY + 4}" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                    <line x1="${symX - 24}" y1="${symY}" x2="${symX + 22}" y2="${symY}" stroke="#e11d48" stroke-width="0.7" stroke-dasharray="4,2,1,2"/>
+                    <line x1="${symX - 14}" y1="${symY - 10}" x2="${symX - 14}" y2="${symY + 10}" stroke="#e11d48" stroke-width="0.7" stroke-dasharray="4,2,1,2"/>
+                `;
+
+            parts.push(`
+                <g>
+                    <rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                    <line x1="${tbX}" y1="${tbY + 24}" x2="${tbX + tbW}" y2="${tbY + 24}" stroke="#0f172a" stroke-width="1.2"/>
+                    <line x1="${tbX}" y1="${tbY + 48}" x2="${tbX + 295}" y2="${tbY + 48}" stroke="#0f172a" stroke-width="1"/>
+                    <line x1="${tbX + 185}" y1="${tbY + 24}" x2="${tbX + 185}" y2="${tbY + tbH}" stroke="#0f172a" stroke-width="1"/>
+                    <line x1="${tbX + 235}" y1="${tbY + 24}" x2="${tbX + 235}" y2="${tbY + tbH}" stroke="#0f172a" stroke-width="1"/>
+                    <line x1="${tbX + 295}" y1="${tbY + 24}" x2="${tbX + 295}" y2="${tbY + tbH}" stroke="#0f172a" stroke-width="1"/>
+
+                    <text x="${tbX + 10}" y="${tbY + 16}" fill="#0f172a" font-size="11" font-weight="700">${titleStr}</text>
+                    <text x="${tbX + 10}" y="${tbY + 39}" fill="#334155" font-size="10" font-family="Consolas, monospace">KT: ${dimSummary} mm</text>
+                    <text x="${tbX + 194}" y="${tbY + 39}" fill="#475569" font-size="10">Tỷ lệ</text>
+                    <text x="${tbX + 244}" y="${tbY + 39}" fill="#475569" font-size="10">Chuẩn</text>
+                    <text x="${tbX + 335}" y="${tbY + 36}" text-anchor="middle" fill="#475569" font-size="9">Ký hiệu chiếu</text>
+
+                    <text x="${tbX + 10}" y="${tbY + 65}" fill="#92400e" font-size="10" font-weight="700">Trường THCS Lê Ngọc Hân</text>
+                    <text x="${tbX + 194}" y="${tbY + 65}" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Consolas, monospace">${scaleLabel}</text>
+                    <text x="${tbX + 240}" y="${tbY + 65}" fill="#0284c7" font-size="9.5" font-weight="700">${stdStr}</text>
+                    ${projSymbol}
+                </g>
+            `);
+
+            svg.innerHTML = parts.join('\n');
+
+        }
+
+        /* =========================================================================
+           4. BỘ DỰNG MÔ HÌNH 3D NỘI BỘ 100% OFFLINE (PHÁP TUYẾN + LAMBERT + X-RAY)
+           ========================================================================= */
+        const cam3D = {
+            yaw: 0.62,
+            pitch: 0.44,
+            zoom: 1.0,
+            dragging: false,
+            lastX: 0,
+            lastY: 0,
+            animId: null
+        };
+
+        function init3DInternal() {
+            const canvas = document.getElementById('model3DCanvas');
+            const wrap = document.getElementById('canvas3DWrap');
+
+            const stopAnim = () => {
+                if (cam3D.animId) {
+                    cancelAnimationFrame(cam3D.animId);
+                    cam3D.animId = null;
+                }
+            };
+
+            canvas.addEventListener('mousedown', (e) => {
+                stopAnim();
+                cam3D.dragging = true;
+                cam3D.lastX = e.clientX;
+                cam3D.lastY = e.clientY;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!cam3D.dragging) return;
+                const dx = e.clientX - cam3D.lastX;
+                const dy = e.clientY - cam3D.lastY;
+                cam3D.lastX = e.clientX;
+                cam3D.lastY = e.clientY;
+                cam3D.yaw += dx * 0.01;
+                cam3D.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, cam3D.pitch + dy * 0.01));
+                render3DInternal();
+            });
+
+            window.addEventListener('mouseup', () => {
+                cam3D.dragging = false;
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    stopAnim();
+                    cam3D.dragging = true;
+                    cam3D.lastX = e.touches[0].clientX;
+                    cam3D.lastY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (!cam3D.dragging || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - cam3D.lastX;
+                const dy = e.touches[0].clientY - cam3D.lastY;
+                cam3D.lastX = e.touches[0].clientX;
+                cam3D.lastY = e.touches[0].clientY;
+                cam3D.yaw += dx * 0.011;
+                cam3D.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, cam3D.pitch + dy * 0.011));
+                render3DInternal();
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => {
+                cam3D.dragging = false;
+            });
+
+            wrap.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                zoom3D(e.deltaY < 0 ? 1.08 : 0.92);
+            }, { passive: false });
+
+            resize3DCanvas();
+        }
+
+        function zoom3D(factor) {
+            cam3D.zoom = Math.max(0.5, Math.min(2.3, cam3D.zoom * factor));
+            render3DInternal();
+        }
+
+        function animateCamSmooth(cam, preset, projection, onRender) {
+            if (cam.animId) cancelAnimationFrame(cam.animId);
+
+            let targetYaw = 0.62, targetPitch = 0.44, targetZoom = 1.0;
+            if (preset === 'front') {
+                targetYaw = 0; targetPitch = 0;
+            } else if (preset === 'top') {
+                targetYaw = 0; targetPitch = Math.PI / 2;
+            } else if (preset === 'side') {
+                targetYaw = projection === 'first' ? -Math.PI / 2 : Math.PI / 2;
+                targetPitch = 0;
+            }
+
+            const twoPi = Math.PI * 2;
+            let startYaw = ((cam.yaw % twoPi) + twoPi) % twoPi;
+            if (startYaw > Math.PI) startYaw -= twoPi;
+            const startPitch = cam.pitch;
+            const startZoom = cam.zoom;
+
+            let diffYaw = targetYaw - startYaw;
+            if (diffYaw > Math.PI) diffYaw -= twoPi;
+            if (diffYaw < -Math.PI) diffYaw += twoPi;
+
+            const startTime = performance.now();
+            const duration = 360;
+
+            function step(now) {
+                const t = Math.min(1, (now - startTime) / duration);
+                const ease = 1 - Math.pow(1 - t, 3);
+                cam.yaw = startYaw + diffYaw * ease;
+                cam.pitch = startPitch + (targetPitch - startPitch) * ease;
+                cam.zoom = startZoom + (targetZoom - startZoom) * ease;
+                onRender();
+                if (t < 1) {
+                    cam.animId = requestAnimationFrame(step);
+                } else {
+                    cam.animId = null;
+                }
+            }
+            cam.animId = requestAnimationFrame(step);
+        }
+
+        function animateCameraTo(preset) {
+            animateCamSmooth(cam3D, preset, state.projection, render3DInternal);
+        }
+
+        function resize3DCanvas() {
+            const canvas = document.getElementById('model3DCanvas');
+            const wrap = document.getElementById('canvas3DWrap');
+            if (!canvas || !wrap) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(240, wrap.clientWidth);
+            const h = Math.max(240, wrap.clientHeight);
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            render3DInternal();
+        }
+
+        function transformToCameraWithCam(pt, cam) {
+            const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
+            const x1 = pt[0] * cosY - pt[2] * sinY;
+            const z1 = pt[0] * sinY + pt[2] * cosY;
+            const y1 = pt[1];
+
+            const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch);
+            const y2 = y1 * cosP - z1 * sinP;
+            const z2 = y1 * sinP + z1 * cosP;
+            return [x1, y2, z2];
+        }
+
+        function projectCamPt(camPt, cx, cy, scale) {
+            return {
+                x: cx + camPt[0] * scale,
+                y: cy - camPt[1] * scale,
+                z: camPt[2]
+            };
+        }
+
+        // Dựng lưới đa giác đóng kín 100% (CCW hướng ra ngoài) — dùng chung cho Mô phỏng & Trắc nghiệm
+        function buildSolidPolygons(shape = state.shape, variant = state.variant, dims = state.dims) {
+            const { L, W, H, D, d, a } = dims;
+            const polys = [];
+            const addFace = (pts, smoothEdge = false) => polys.push({ pts, smoothEdge });
+
+            if (shape === 'box') {
+                const hx = L / 2, hy = H / 2, hz = W / 2;
+                if (variant === 'solid') {
+                    addFace([[-hx, -hy, hz], [hx, -hy, hz], [hx, hy, hz], [-hx, hy, hz]]);
+                    addFace([[hx, -hy, -hz], [-hx, -hy, -hz], [-hx, hy, -hz], [hx, hy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz]]);
+                    addFace([[hx, -hy, hz], [hx, -hy, -hz], [hx, hy, -hz], [hx, hy, hz]]);
+                    addFace([[-hx, hy, hz], [hx, hy, hz], [hx, hy, -hz], [-hx, hy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz]]);
+                } else if (variant === 'step') {
+                    const sx = -hx + L * RATIOS.stepX;
+                    const sy = hy - H * RATIOS.stepY;
+                    addFace([[-hx, -hy, hz], [hx, -hy, hz], [hx, sy, hz], [-hx, sy, hz]]);
+                    addFace([[-hx, sy, hz], [sx, sy, hz], [sx, hy, hz], [-hx, hy, hz]]);
+                    addFace([[hx, -hy, -hz], [-hx, -hy, -hz], [-hx, sy, -hz], [hx, sy, -hz]]);
+                    addFace([[sx, sy, -hz], [-hx, sy, -hz], [-hx, hy, -hz], [sx, hy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz]]);
+                    addFace([[hx, -hy, hz], [hx, -hy, -hz], [hx, sy, -hz], [hx, sy, hz]]);
+                    addFace([[-hx, hy, hz], [sx, hy, hz], [sx, hy, -hz], [-hx, hy, -hz]]);
+                    addFace([[sx, sy, hz], [hx, sy, hz], [hx, sy, -hz], [sx, sy, -hz]]);
+                    addFace([[sx, sy, hz], [sx, sy, -hz], [sx, hy, -hz], [sx, hy, hz]]);
+                    addFace([[-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz]]);
+                } else if (variant === 'chamfer') {
+                    const cx = hx - L * RATIOS.chamferX;
+                    const cy = hy - H * RATIOS.chamferY;
+                    addFace([[-hx, -hy, hz], [hx, -hy, hz], [hx, cy, hz], [cx, hy, hz], [-hx, hy, hz]]);
+                    addFace([[hx, -hy, -hz], [-hx, -hy, -hz], [-hx, hy, -hz], [cx, hy, -hz], [hx, cy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz]]);
+                    addFace([[hx, -hy, hz], [hx, -hy, -hz], [hx, cy, -hz], [hx, cy, hz]]);
+                    addFace([[-hx, hy, hz], [cx, hy, hz], [cx, hy, -hz], [-hx, hy, -hz]]);
+                    addFace([[cx, hy, hz], [hx, cy, hz], [hx, cy, -hz], [cx, hy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [-hx, -hy, hz]]);
+                } else if (variant === 'hiddenSlot') {
+                    const sw = (L * RATIOS.slotW) / 2;
+                    const sh = -hy + H * RATIOS.slotH;
+                    addFace([[-hx, -hy, hz], [-sw, -hy, hz], [-sw, sh, hz], [-hx, sh, hz]]);
+                    addFace([[sw, -hy, hz], [hx, -hy, hz], [hx, sh, hz], [sw, sh, hz]]);
+                    addFace([[-hx, sh, hz], [hx, sh, hz], [hx, hy, hz], [-hx, hy, hz]]);
+                    addFace([[-sw, -hy, -hz], [-hx, -hy, -hz], [-hx, sh, -hz], [-sw, sh, -hz]]);
+                    addFace([[hx, -hy, -hz], [sw, -hy, -hz], [sw, sh, -hz], [hx, sh, -hz]]);
+                    addFace([[hx, sh, -hz], [-hx, sh, -hz], [-hx, hy, -hz], [hx, hy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [-hx, -hy, hz], [-hx, hy, hz], [-hx, hy, -hz]]);
+                    addFace([[hx, -hy, hz], [hx, -hy, -hz], [hx, hy, -hz], [hx, hy, hz]]);
+                    addFace([[-hx, hy, hz], [hx, hy, hz], [hx, hy, -hz], [-hx, hy, -hz]]);
+                    addFace([[-hx, -hy, -hz], [-sw, -hy, -hz], [-sw, -hy, hz], [-hx, -hy, hz]]);
+                    addFace([[sw, -hy, -hz], [hx, -hy, -hz], [hx, -hy, hz], [sw, -hy, hz]]);
+                    addFace([[-sw, -hy, hz], [-sw, -hy, -hz], [-sw, sh, -hz], [-sw, sh, hz]]);
+                    addFace([[sw, -hy, -hz], [sw, -hy, hz], [sw, sh, hz], [sw, sh, -hz]]);
+                    addFace([[-sw, sh, -hz], [sw, sh, -hz], [sw, sh, hz], [-sw, sh, hz]]);
+                }
+            } else if (shape === 'cylinder') {
+                const segs = 32;
+                const rOut = D / 2, rIn = d / 2, hy = H / 2;
+                for (let i = 0; i < segs; i++) {
+                    const a0 = (i / segs) * Math.PI * 2;
+                    const a1 = ((i + 1) / segs) * Math.PI * 2;
+                    const x0 = Math.cos(a0) * rOut, z0 = Math.sin(a0) * rOut;
+                    const x1 = Math.cos(a1) * rOut, z1 = Math.sin(a1) * rOut;
+
+                    addFace([[x1, -hy, z1], [x0, -hy, z0], [x0, hy, z0], [x1, hy, z1]], true);
+
+                    if (variant === 'solid') {
+                        addFace([[0, hy, 0], [x1, hy, z1], [x0, hy, z0]], true);
+                        addFace([[0, -hy, 0], [x0, -hy, z0], [x1, -hy, z1]], true);
+                    } else {
+                        const ix0 = Math.cos(a0) * rIn, iz0 = Math.sin(a0) * rIn;
+                        const ix1 = Math.cos(a1) * rIn, iz1 = Math.sin(a1) * rIn;
+                        addFace([[ix1, hy, iz1], [x1, hy, z1], [x0, hy, z0], [ix0, hy, iz0]], true);
+                        addFace([[x1, -hy, z1], [ix1, -hy, iz1], [ix0, -hy, iz0], [x0, -hy, z0]], true);
+                        addFace([[ix0, -hy, iz0], [ix1, -hy, iz1], [ix1, hy, iz1], [ix0, hy, iz0]], true);
+                    }
+                }
+            } else if (shape === 'polyhedron') {
+                const hy = H / 2;
+                if (variant === 'hexPrism') {
+                    for (let i = 0; i < 6; i++) {
+                        const a0 = (i / 6) * Math.PI * 2;
+                        const a1 = ((i + 1) / 6) * Math.PI * 2;
+                        const x0 = Math.cos(a0) * a, z0 = Math.sin(a0) * a;
+                        const x1 = Math.cos(a1) * a, z1 = Math.sin(a1) * a;
+                        addFace([[x1, -hy, z1], [x0, -hy, z0], [x0, hy, z0], [x1, hy, z1]]);
+                        addFace([[0, hy, 0], [x1, hy, z1], [x0, hy, z0]], true);
+                        addFace([[0, -hy, 0], [x0, -hy, z0], [x1, -hy, z1]], true);
+                    }
+                } else if (variant === 'sqPyramid') {
+                    const hx = a / 2, hz = a / 2;
+                    const apex = [0, hy, 0];
+                    const b0 = [-hx, -hy, hz], b1 = [hx, -hy, hz], b2 = [hx, -hy, -hz], b3 = [-hx, -hy, -hz];
+                    addFace([b0, b1, apex]);
+                    addFace([b1, b2, apex]);
+                    addFace([b2, b3, apex]);
+                    addFace([b3, b0, apex]);
+                    addFace([b3, b2, b1, b0]);
+                } else if (variant === 'hexPyramid') {
+                    const apex = [0, hy, 0];
+                    for (let i = 0; i < 6; i++) {
+                        const a0 = (i / 6) * Math.PI * 2;
+                        const a1 = ((i + 1) / 6) * Math.PI * 2;
+                        const x0 = Math.cos(a0) * a, z0 = Math.sin(a0) * a;
+                        const x1 = Math.cos(a1) * a, z1 = Math.sin(a1) * a;
+                        addFace([[x1, -hy, z1], [x0, -hy, z0], apex]);
+                        addFace([[0, -hy, 0], [x0, -hy, z0], [x1, -hy, z1]], true);
+                    }
+                }
+            } else if (shape === 'sphere') {
+                const R = D / 2;
+                const latSteps = 16, lonSteps = 26;
+                const startLat = variant === 'flatTop' ? Math.acos(RATIOS.sphereFlatHeight * 2 - 1) : 0;
+
+                for (let i = 0; i < latSteps; i++) {
+                    const t0 = startLat + (i / latSteps) * (Math.PI - startLat);
+                    const t1 = startLat + ((i + 1) / latSteps) * (Math.PI - startLat);
+                    const y0 = Math.cos(t0) * R, r0 = Math.sin(t0) * R;
+                    const y1 = Math.cos(t1) * R, r1 = Math.sin(t1) * R;
+
+                    for (let j = 0; j < lonSteps; j++) {
+                        const p0 = (j / lonSteps) * Math.PI * 2;
+                        const p1 = ((j + 1) / lonSteps) * Math.PI * 2;
+                        const v00 = [Math.cos(p0) * r0, y0, Math.sin(p0) * r0];
+                        const v10 = [Math.cos(p1) * r0, y0, Math.sin(p1) * r0];
+                        const v11 = [Math.cos(p1) * r1, y1, Math.sin(p1) * r1];
+                        const v01 = [Math.cos(p0) * r1, y1, Math.sin(p0) * r1];
+                        if (r0 < 1e-4) {
+                            addFace([v00, v11, v01], true);
+                        } else if (r1 < 1e-4) {
+                            addFace([v00, v10, v11], true);
+                        } else {
+                            addFace([v00, v10, v11, v01], true);
+                        }
+                    }
+                }
+
+                if (variant === 'flatTop') {
+                    const capY = Math.cos(startLat) * R;
+                    const capR = Math.sin(startLat) * R;
+                    for (let j = 0; j < lonSteps; j++) {
+                        const p0 = (j / lonSteps) * Math.PI * 2;
+                        const p1 = ((j + 1) / lonSteps) * Math.PI * 2;
+                        addFace([[0, capY, 0], [Math.cos(p1) * capR, capY, Math.sin(p1) * capR], [Math.cos(p0) * capR, capY, Math.sin(p0) * capR]], true);
+                    }
+                }
+            }
+
+            return polys;
+        }
+
+        function computeVolumeCm3() {
+            const { L, W, H, D, d, a } = state.dims;
+            if (state.shape === 'box') {
+                let v = (L * W * H) / 1000;
+                if (state.variant === 'step') v *= (1 - (1 - RATIOS.stepX) * RATIOS.stepY);
+                else if (state.variant === 'chamfer') v *= (1 - 0.5 * RATIOS.chamferX * RATIOS.chamferY);
+                else if (state.variant === 'hiddenSlot') v *= (1 - RATIOS.slotW * RATIOS.slotH);
+                return v;
+            }
+            if (state.shape === 'cylinder') {
+                const rOut = D / 2, rIn = d / 2;
+                return state.variant === 'hollow'
+                    ? (Math.PI * (rOut * rOut - rIn * rIn) * H) / 1000
+                    : (Math.PI * rOut * rOut * H) / 1000;
+            }
+            if (state.shape === 'polyhedron') {
+                if (state.variant === 'hexPrism') return ((3 * Math.sqrt(3) / 2) * a * a * H) / 1000;
+                if (state.variant === 'sqPyramid') return ((1 / 3) * a * a * H) / 1000;
+                return ((1 / 3) * (3 * Math.sqrt(3) / 2) * a * a * H) / 1000;
+            }
+            const R = D / 2;
+            let vSphere = (4 / 3) * Math.PI * R * R * R;
+            if (state.variant === 'flatTop') {
+                const hCap = D * (1 - RATIOS.sphereFlatHeight);
+                const vCap = (Math.PI * hCap * hCap * (3 * R - hCap)) / 3;
+                vSphere -= vCap;
+            }
+            return vSphere / 1000;
+        }
+
+        function drawArrow3D(ctx, fromPt, toPt, color, label, cx, cy, scale, cam = cam3D, highlight = false) {
+            const pA = projectCamPt(transformToCameraWithCam(fromPt, cam), cx, cy, scale);
+            const pB = projectCamPt(transformToCameraWithCam(toPt, cam), cx, cy, scale);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = highlight ? 4.2 : 2.4;
+            if (highlight) {
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 10;
+            }
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.stroke();
+
+            const ang = Math.atan2(pB.y - pA.y, pB.x - pA.x);
+            const headLen = highlight ? 12 : 9;
+            ctx.beginPath();
+            ctx.moveTo(pB.x, pB.y);
+            ctx.lineTo(pB.x - headLen * Math.cos(ang - Math.PI / 6), pB.y - headLen * Math.sin(ang - Math.PI / 6));
+            ctx.lineTo(pB.x - headLen * Math.cos(ang + Math.PI / 6), pB.y - headLen * Math.sin(ang + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.font = highlight ? 'bold 14px Consolas, monospace' : 'bold 12px Consolas, monospace';
+            ctx.fillText(label, pA.x - 4, pA.y - 6);
+            ctx.restore();
+        }
+
+        function render3DSceneToCanvas(canvas, wrap, cam, cfg) {
+            if (!canvas || !wrap) return;
+            const w = wrap.clientWidth || 600;
+            const h = wrap.clientHeight || 420;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+
+            const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+            bgGrad.addColorStop(0, '#111c33');
+            bgGrad.addColorStop(1, '#050811');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w * 0.5;
+            const cy = h * 0.52;
+            const { L, W, H: dimH, D, a } = cfg.dims;
+            const maxDim = Math.max(L, W, dimH, D, a * 2, 70);
+            const baseScale = (Math.min(w, h) * 0.33) / (maxDim / 2);
+            const scale = baseScale * cam.zoom;
+
+            // Lưới mặt phẳng đáy tham chiếu
+            const gridY = -(cfg.shape === 'sphere' ? D / 2 : dimH / 2) - 18;
+            const gridSpan = maxDim * 0.95;
+            const gridSteps = 8;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= gridSteps; i++) {
+                const offset = -gridSpan + (i / gridSteps) * (gridSpan * 2);
+                const p1 = projectCamPt(transformToCameraWithCam([offset, gridY, -gridSpan], cam), cx, cy, scale);
+                const p2 = projectCamPt(transformToCameraWithCam([offset, gridY, gridSpan], cam), cx, cy, scale);
+                ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+
+                const p3 = projectCamPt(transformToCameraWithCam([-gridSpan, gridY, offset], cam), cx, cy, scale);
+                const p4 = projectCamPt(transformToCameraWithCam([gridSpan, gridY, offset], cam), cx, cy, scale);
+                ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
+            }
+            ctx.restore();
+
+            // Nguồn sáng chuẩn hóa gắn theo không gian camera
+            const lightLen = Math.hypot(0.45, 0.72, 0.65);
+            const Lx = 0.45 / lightLen, Ly = 0.72 / lightLen, Lz = 0.65 / lightLen;
+
+            const renderList = [];
+            for (const poly of buildSolidPolygons(cfg.shape, cfg.variant, cfg.dims)) {
+                const camPts = poly.pts.map(pt => transformToCameraWithCam(pt, cam));
+                const v0 = camPts[0], v1 = camPts[1], v2 = camPts[2];
+                const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+                const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
+
+                let nx = uy * vz - uz * vy;
+                let ny = uz * vx - ux * vz;
+                let nz = ux * vy - uy * vx;
+                const nLen = Math.hypot(nx, ny, nz) || 1;
+                nx /= nLen; ny /= nLen; nz /= nLen;
+
+                if (!cfg.xray && nz <= -0.02) continue;
+
+                const dot = Math.max(0, nx * Lx + ny * Ly + nz * Lz);
+                const intensity = 0.42 + 0.72 * dot;
+                const projPts = camPts.map(pt => projectCamPt(pt, cx, cy, scale));
+                const avgZ = camPts.reduce((acc, p) => acc + p[2], 0) / camPts.length;
+                renderList.push({ projPts, intensity, avgZ, frontFacing: nz > 0, smoothEdge: poly.smoothEdge });
+            }
+
+            renderList.sort((a, b) => a.avgZ - b.avgZ);
+
+            for (const face of renderList) {
+                const pts = face.projPts;
+                const r = Math.min(255, Math.round(37 * face.intensity));
+                const g = Math.min(255, Math.round(108 * face.intensity));
+                const b = Math.min(255, Math.round(238 * face.intensity));
+
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+                ctx.closePath();
+
+                if (cfg.xray) {
+                    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${face.frontFacing ? 0.28 : 0.12})`;
+                    ctx.fill();
+                    if (!face.smoothEdge || face.frontFacing) {
+                        ctx.save();
+                        ctx.strokeStyle = face.frontFacing ? 'rgba(186, 230, 253, 0.78)' : 'rgba(148, 163, 184, 0.42)';
+                        ctx.lineWidth = face.frontFacing ? 1.15 : 0.9;
+                        if (!face.frontFacing) ctx.setLineDash([4, 3]);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                } else {
+                    ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+                    ctx.fill();
+                    ctx.strokeStyle = face.smoothEdge ? `rgba(${r}, ${g}, ${b}, 0.95)` : 'rgba(224, 242, 254, 0.58)';
+                    ctx.lineWidth = face.smoothEdge ? 0.6 : 1.1;
+                    ctx.stroke();
+                }
+            }
+
+            const ext = maxDim * 0.62;
+            const arrLen = maxDim * 0.24;
+            const hl = cfg.highlightArrow || '';
+            drawArrow3D(ctx, [0, 0, ext + arrLen], [0, 0, ext], '#fb7185', hl === 'front' ? 'HƯỚNG A ★' : 'A', cx, cy, scale, cam, hl === 'front');
+            drawArrow3D(ctx, [0, ext + arrLen, 0], [0, ext, 0], '#34d399', hl === 'top' ? 'HƯỚNG B ★' : 'B', cx, cy, scale, cam, hl === 'top');
+            if (cfg.projection === 'first') {
+                drawArrow3D(ctx, [-(ext + arrLen), 0, 0], [-ext, 0, 0], '#38bdf8', hl === 'side' ? 'HƯỚNG C ★' : 'C', cx, cy, scale, cam, hl === 'side');
+            } else {
+                drawArrow3D(ctx, [ext + arrLen, 0, 0], [ext, 0, 0], '#38bdf8', hl === 'side' ? 'HƯỚNG C ★' : 'C', cx, cy, scale, cam, hl === 'side');
+            }
+        }
+
+        function render3DInternal() {
+            const canvas = document.getElementById('model3DCanvas');
+            const wrap = document.getElementById('canvas3DWrap');
+            document.getElementById('volumeBadge').textContent = `V = ${computeVolumeCm3().toFixed(1)} cm³`;
+            render3DSceneToCanvas(canvas, wrap, cam3D, {
+                shape: state.shape,
+                variant: state.variant,
+                dims: state.dims,
+                projection: state.projection,
+                xray: state.xray3D,
+                highlightArrow: ''
+            });
+        }
+
+        /* =========================================================================
+           5. XUẤT FILE BẢN VẼ SVG & PNG (CHẠY OFFLINE)
+           ========================================================================= */
+        function exportSVG() {
+            try {
+                const svgEl = document.getElementById('cadSvg');
+                const serializer = new XMLSerializer();
+                const xmlStr = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svgEl);
+                const blob = new Blob([xmlStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const fileName = `ban-ve-3-hinh-chieu-${state.shape}-${state.variant}-le-manh-cuong.svg`;
+                if (window.AndroidNativeBridge && typeof window.AndroidNativeBridge.saveBase64File === 'function') {
+                    const b64 = btoa(unescape(encodeURIComponent(xmlStr)));
+                    window.AndroidNativeBridge.saveBase64File(b64, 'image/svg+xml', fileName);
+                    URL.revokeObjectURL(url);
+                    showToast('Đã lưu file SVG vào thư mục Tải xuống (Downloads)!');
+                    return;
+                }
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('Đã xuất bản vẽ vector SVG thành công!');
+            } catch (err) {
+                showToast('Không thể xuất SVG trên trình duyệt này.');
+            }
+        }
+
+        function exportPNG() {
+            try {
+                const svgEl = document.getElementById('cadSvg');
+                const serializer = new XMLSerializer();
+                const xmlStr = serializer.serializeToString(svgEl);
+                const blob = new Blob([xmlStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = 1680;
+                    c.height = 1240;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.drawImage(img, 0, 0, c.width, c.height);
+                    URL.revokeObjectURL(url);
+
+                    const dataUrl = c.toDataURL('image/png');
+                    const fileName = `ban-ve-3-hinh-chieu-${state.shape}-${state.variant}-le-manh-cuong.png`;
+                    if (window.AndroidNativeBridge && typeof window.AndroidNativeBridge.saveBase64File === 'function') {
+                        const b64 = dataUrl.split(',')[1];
+                        window.AndroidNativeBridge.saveBase64File(b64, 'image/png', fileName);
+                        showToast('Đã lưu ảnh PNG vào thư mục Tải xuống (Downloads)!');
+                        return;
+                    }
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast('Đã xuất ảnh bản vẽ PNG (1680×1240) thành công!');
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    showToast('Lỗi khi chuyển đổi ảnh PNG.');
+                };
+                img.src = url;
+            } catch (err) {
+                showToast('Không thể xuất PNG trên trình duyệt này.');
+            }
+        }
+
+        /* =========================================================================
+           6. CHẾ ĐỘ 2: TRẮC NGHIỆM TRỰC TIẾP (TỰ SINH SVG VECTOR & ĐỐI CHIẾU 3D)
+           ========================================================================= */
+        const quizState = {
+            questions: [],
+            currentIndex: 0,
+            correctCount: 0,
+            wrongCount: 0,
+            answered: false,
+            history: [],
+            xray: false,
+            stageView: '3d', // '3d' | '2d'
+            cam: { yaw: 0.62, pitch: 0.44, zoom: 1.0, dragging: false, lastX: 0, lastY: 0, animId: null }
+        };
+
+        const QUIZ_BANK = [
+            { shape: 'box', variant: 'solid', level: 'basic', name: 'Khối hộp chữ nhật nguyên', desc: '6 mặt phẳng vuông góc, không có cạnh khuất' },
+            { shape: 'box', variant: 'step', level: 'advanced', name: 'Khối hộp bậc khuyết', desc: 'Có bậc khuyết chữ L ở góc trên-phải' },
+            { shape: 'box', variant: 'chamfer', level: 'advanced', name: 'Khối hộp vát góc', desc: 'Có mặt vát nghiêng ở góc trên-phải' },
+            { shape: 'box', variant: 'hiddenSlot', level: 'advanced', name: 'Khối hộp rãnh khuất đáy', desc: 'Có rãnh chữ nhật xuyên suốt mặt đáy' },
+            { shape: 'cylinder', variant: 'solid', level: 'basic', name: 'Khối trụ tròn đặc', desc: 'Đáy tròn, 2 hình chiếu đứng/cạnh là hình chữ nhật' },
+            { shape: 'cylinder', variant: 'hollow', level: 'advanced', name: 'Khối trụ có lỗ xuyên tâm', desc: 'Lỗ trụ đồng tâm tạo 2 nét đứt trên đứng & cạnh' },
+            { shape: 'polyhedron', variant: 'hexPrism', level: 'basic', name: 'Lăng trụ lục giác đều', desc: 'Đáy lục giác đều, các cạnh bên song song' },
+            { shape: 'polyhedron', variant: 'sqPyramid', level: 'basic', name: 'Hình chóp tứ giác đều', desc: 'Đáy hình vuông có 2 đường chéo trên hình chiếu bằng' },
+            { shape: 'polyhedron', variant: 'hexPyramid', level: 'basic', name: 'Hình chóp lục giác đều', desc: 'Đáy lục giác đều với 6 cạnh bên hội tụ tại đỉnh' },
+            { shape: 'sphere', variant: 'solid', level: 'basic', name: 'Khối cầu nguyên (SØ)', desc: 'Cả 3 hình chiếu đều là hình tròn bằng nhau' },
+            { shape: 'sphere', variant: 'flatTop', level: 'advanced', name: 'Khối cầu vát phẳng chỏm', desc: 'Chỏm trên cắt phẳng tạo vòng tròn nhỏ trên hình chiếu bằng' }
+        ];
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function switchAppMode(mode) {
+            state.mode = mode;
+            const isSim = mode === 'sim';
+            document.getElementById('tabModeSim').classList.toggle('active', isSim);
+            document.getElementById('tabModeQuiz').classList.toggle('active', !isSim);
+            document.getElementById('simHeaderActions').style.display = isSim ? 'flex' : 'none';
+            document.getElementById('quizHeaderActions').style.display = isSim ? 'none' : 'flex';
+            document.getElementById('simWorkspace').style.display = isSim ? 'flex' : 'none';
+            document.getElementById('quizWorkspace').style.display = isSim ? 'none' : 'flex';
+
+            if (isSim) {
+                requestAnimationFrame(() => resize3DCanvas());
+            } else {
+                if (quizState.questions.length === 0) {
+                    startNewQuiz();
+                } else {
+                    requestAnimationFrame(() => resizeQuiz3DCanvas());
+                }
+            }
+        }
+
+        function initQuiz3D() {
+            const canvas = document.getElementById('quiz3DCanvas');
+            const wrap = document.getElementById('quiz3DWrap');
+            if (!canvas || !wrap) return;
+            const cam = quizState.cam;
+
+            const stopAnim = () => {
+                if (cam.animId) { cancelAnimationFrame(cam.animId); cam.animId = null; }
+            };
+
+            canvas.addEventListener('mousedown', (e) => {
+                stopAnim();
+                cam.dragging = true;
+                cam.lastX = e.clientX;
+                cam.lastY = e.clientY;
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!cam.dragging) return;
+                const dx = e.clientX - cam.lastX;
+                const dy = e.clientY - cam.lastY;
+                cam.lastX = e.clientX;
+                cam.lastY = e.clientY;
+                cam.yaw += dx * 0.01;
+                cam.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, cam.pitch + dy * 0.01));
+                renderQuiz3D();
+            });
+            window.addEventListener('mouseup', () => { cam.dragging = false; });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    stopAnim();
+                    cam.dragging = true;
+                    cam.lastX = e.touches[0].clientX;
+                    cam.lastY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!cam.dragging || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - cam.lastX;
+                const dy = e.touches[0].clientY - cam.lastY;
+                cam.lastX = e.touches[0].clientX;
+                cam.lastY = e.touches[0].clientY;
+                cam.yaw += dx * 0.011;
+                cam.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, cam.pitch + dy * 0.011));
+                renderQuiz3D();
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => { cam.dragging = false; });
+
+            wrap.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                cam.zoom = Math.max(0.55, Math.min(2.2, cam.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+                renderQuiz3D();
+            }, { passive: false });
+        }
+
+        function resizeQuiz3DCanvas() {
+            const canvas = document.getElementById('quiz3DCanvas');
+            const wrap = document.getElementById('quiz3DWrap');
+            if (!canvas || !wrap || wrap.style.display === 'none') return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(240, wrap.clientWidth);
+            const h = Math.max(240, wrap.clientHeight);
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderQuiz3D();
+        }
+
+        function renderQuiz3D() {
+            const q = quizState.questions[quizState.currentIndex];
+            if (!q) return;
+            const canvas = document.getElementById('quiz3DCanvas');
+            const wrap = document.getElementById('quiz3DWrap');
+            render3DSceneToCanvas(canvas, wrap, quizState.cam, {
+                shape: q.item.shape,
+                variant: q.item.variant,
+                dims: q.dims,
+                projection: q.projection,
+                xray: quizState.xray,
+                highlightArrow: q.type === 1 ? q.targetView : ''
+            });
+        }
+
+        function setQuizStageView(view) {
+            quizState.stageView = view;
+            const show3D = view === '3d';
+            document.getElementById('quiz3DWrap').style.display = show3D ? 'block' : 'none';
+            document.getElementById('quiz2DWrap').style.display = show3D ? 'none' : 'flex';
+            document.getElementById('btnQuizIso').style.display = show3D ? 'inline-block' : 'none';
+            document.getElementById('btnQuizXray').style.display = show3D ? 'inline-block' : 'none';
+            document.getElementById('btnQuizView2D').classList.toggle('active', !show3D);
+            document.getElementById('btnQuizView3D').classList.toggle('active', show3D);
+            if (show3D) {
+                requestAnimationFrame(() => resizeQuiz3DCanvas());
+            }
+        }
+
+        function animateQuizCameraTo(preset) {
+            const q = quizState.questions[quizState.currentIndex];
+            if (!q) return;
+            animateCamSmooth(quizState.cam, preset, q.projection, renderQuiz3D);
+        }
+
+        function toggleQuizXray() {
+            quizState.xray = !quizState.xray;
+            document.getElementById('btnQuizXray').classList.toggle('active', quizState.xray);
+            renderQuiz3D();
+        }
+
+        // Vẽ 1 phương án SVG đơn lẻ (A, B, C hoặc D) gọn gàng trong khung 170×112
+        function buildSingleViewSVG(shape, variant, projection, view, dims, mod = 'normal') {
+            const { boxL, boxW, boxH } = getBoundingBox(shape, variant, dims);
+            const vw = view === 'side' ? boxW : boxL;
+            const vh = view === 'top' ? boxW : boxH;
+            const s = Math.min(120 / vw, 76 / vh);
+            const pL = boxL * s, pW = boxW * s, pH = boxH * s;
+            const drawW = view === 'side' ? pW : pL;
+            const drawH = view === 'top' ? pW : pH;
+            const x = (170 - drawW) / 2;
+            const y = (112 - drawH) / 2;
+            const inner = drawOrthoViewParts(shape, variant, projection, view, dims, x, y, pL, pW, pH, mod);
+            return `<svg class="quiz-opt-svg" viewBox="0 0 170 112" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+        }
+
+        // Vẽ đề bài 2D cho Dạng 2 (thiếu Hình chiếu cạnh = dấu ?) và Dạng 3 (đủ 3 hình chiếu)
+        function renderQuiz2DQuestionSVG(q) {
+            const svg = document.getElementById('quiz2DSvg');
+            const isFirst = q.projection === 'first';
+            const { boxL, boxW, boxH } = getBoundingBox(q.item.shape, q.item.variant, q.dims);
+
+            const gap = 42;
+            const s = Math.min(410 / (boxL + boxW), 275 / (boxH + boxW)) * 0.9;
+            const pL = boxL * s, pW = boxW * s, pH = boxH * s;
+            const totalW = pL + gap + pW;
+            const totalH = pH + gap + pW;
+            const startX = (560 - totalW) / 2;
+            const startY = (410 - totalH) / 2 + 6;
+
+            let frontX, frontY, topX, topY, sideX, sideY;
+            if (isFirst) {
+                frontX = startX; frontY = startY;
+                sideX = startX + pL + gap; sideY = startY;
+                topX = startX; topY = startY + pH + gap;
+            } else {
+                topX = startX; topY = startY;
+                frontX = startX; frontY = startY + pW + gap;
+                sideX = startX + pL + gap; sideY = startY + pW + gap;
+            }
+
+            const parts = [];
+            parts.push(`<rect x="10" y="10" width="540" height="390" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>`);
+            parts.push(`<text x="22" y="28" fill="#0284c7" font-size="11" font-weight="700">Chuẩn: ${isFirst ? 'TCVN / ISO (Góc I)' : 'ANSI (Góc III)'}</text>`);
+
+            // Đường gióng liên hệ 45°
+            parts.push(`<g stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4,3">`);
+            if (isFirst) {
+                parts.push(`<line x1="${frontX + pL}" y1="${frontY}" x2="${sideX}" y2="${sideY}"/>`);
+                parts.push(`<line x1="${frontX + pL}" y1="${frontY + pH}" x2="${sideX}" y2="${sideY + pH}"/>`);
+                parts.push(`<line x1="${frontX}" y1="${frontY + pH}" x2="${topX}" y2="${topY}"/>`);
+                parts.push(`<line x1="${frontX + pL}" y1="${frontY + pH}" x2="${topX + pL}" y2="${topY}"/>`);
+                parts.push(`<line x1="${sideX - 12}" y1="${topY - 12}" x2="${sideX + pW + 12}" y2="${topY + pW + 12}" stroke="#0284c7" stroke-width="1.1"/>`);
+                parts.push(`<line x1="${topX + pL}" y1="${topY}" x2="${sideX}" y2="${topY}"/>`);
+                parts.push(`<line x1="${topX + pL}" y1="${topY + pW}" x2="${sideX + pW}" y2="${topY + pW}"/>`);
+                parts.push(`<line x1="${sideX}" y1="${sideY + pH}" x2="${sideX}" y2="${topY}"/>`);
+                parts.push(`<line x1="${sideX + pW}" y1="${sideY + pH}" x2="${sideX + pW}" y2="${topY + pW}"/>`);
+            } else {
+                parts.push(`<line x1="${topX}" y1="${topY + pW}" x2="${frontX}" y2="${frontY}"/>`);
+                parts.push(`<line x1="${topX + pL}" y1="${topY + pW}" x2="${frontX + pL}" y2="${frontY}"/>`);
+                parts.push(`<line x1="${frontX + pL}" y1="${frontY}" x2="${sideX}" y2="${sideY}"/>`);
+                parts.push(`<line x1="${frontX + pL}" y1="${frontY + pH}" x2="${sideX}" y2="${sideY + pH}"/>`);
+                parts.push(`<line x1="${sideX - 12}" y1="${topY + pW + 12}" x2="${sideX + pW + 12}" y2="${topY - 12}" stroke="#0284c7" stroke-width="1.1"/>`);
+                parts.push(`<line x1="${topX + pL}" y1="${topY + pW}" x2="${sideX}" y2="${topY + pW}"/>`);
+                parts.push(`<line x1="${topX + pL}" y1="${topY}" x2="${sideX + pW}" y2="${topY}"/>`);
+                parts.push(`<line x1="${sideX}" y1="${topY + pW}" x2="${sideX}" y2="${sideY}"/>`);
+                parts.push(`<line x1="${sideX + pW}" y1="${topY}" x2="${sideX + pW}" y2="${sideY}"/>`);
+            }
+            parts.push(`</g>`);
+
+            parts.push(drawOrthoViewParts(q.item.shape, q.item.variant, q.projection, 'front', q.dims, frontX, frontY, pL, pW, pH));
+            parts.push(drawOrthoViewParts(q.item.shape, q.item.variant, q.projection, 'top', q.dims, topX, topY, pL, pW, pH));
+
+            if (q.type === 2) {
+                parts.push(`
+                    <rect x="${sideX}" y="${sideY}" width="${pW}" height="${pH}" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4" rx="6"/>
+                    <text x="${sideX + pW / 2}" y="${sideY + pH / 2 + 12}" text-anchor="middle" fill="#2563eb" font-size="34" font-weight="800">?</text>
+                `);
+            } else {
+                parts.push(drawOrthoViewParts(q.item.shape, q.item.variant, q.projection, 'side', q.dims, sideX, sideY, pL, pW, pH));
+            }
+
+            const frontLabelY = isFirst ? frontY - 10 : frontY + pH + 18;
+            const sideLabelY = isFirst ? sideY - 10 : sideY + pH + 18;
+            const topLabelY = isFirst ? topY + pW + 18 : topY - 10;
+
+            parts.push(`
+                <text x="${frontX + pL / 2}" y="${frontLabelY}" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">ĐỨNG (A)</text>
+                <text x="${sideX + pW / 2}" y="${sideLabelY}" text-anchor="middle" fill="#0284c7" font-size="10.5" font-weight="700">CẠNH (C)</text>
+                <text x="${topX + pL / 2}" y="${topLabelY}" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="700">BẰNG (B)</text>
+            `);
+
+            svg.innerHTML = parts.join('\n');
+        }
+
+        // Sinh 3 phương án nhiễu thực tế (khác biệt rõ với đáp án đúng và không trùng nhau)
+        function buildDistractorSVGs(item, projection, targetView, dims, correctSvg) {
+            const { shape, variant } = item;
+            const candidates = [];
+            const otherViews = ['front', 'top', 'side'].filter(v => v !== targetView);
+
+            const mods = [
+                'hiddenAsSolid', 'noHidden', 'solidAsHidden', 'flipX',
+                'innerDashed', 'noInner', 'slotDashed', 'slotTop',
+                'singleMid', 'twoLines', 'wrongRect', 'extraMid',
+                'extraDiags', 'fullCircle', 'extraSolidLine', 'extraDashedLine',
+                'extraDiag', 'extraCircle'
+            ];
+            for (const m of mods) {
+                candidates.push(buildSingleViewSVG(shape, variant, projection, targetView, dims, m));
+            }
+            for (const ov of otherViews) {
+                candidates.push(buildSingleViewSVG(shape, variant, projection, ov, dims, 'normal'));
+            }
+            for (const other of shuffleArray(QUIZ_BANK)) {
+                if (other.shape !== shape || other.variant !== variant) {
+                    candidates.push(buildSingleViewSVG(other.shape, other.variant, projection, targetView, dims, 'normal'));
+                }
+            }
+
+            const unique = [];
+            const seen = new Set([correctSvg]);
+            for (const c of candidates) {
+                if (!seen.has(c)) {
+                    seen.add(c);
+                    unique.push(c);
+                }
+                if (unique.length === 3) break;
+            }
+            return unique;
+        }
+
+        function buildExplanation(q) {
+            const { shape, variant, name } = q.item;
+            const stdName = q.projection === 'first' ? 'TCVN/ISO (Góc I)' : 'ANSI (Góc III)';
+            if (q.type === 3) {
+                return `Ba hình chiếu trên tương ứng với "${name}" (${q.item.desc.toLowerCase()}). Bấm "Soi 3D" hoặc xoay mô hình bên trái để đối chiếu trực quan.`;
+            }
+            if (q.targetView === 'side') {
+                const dirStr = q.projection === 'first' ? 'từ trái sang phải' : 'từ phải sang trái';
+                if (shape === 'box' && (variant === 'step' || variant === 'chamfer')) {
+                    const lineType = q.projection === 'first' ? 'nét đứt (do bị che khuất)' : 'nét liền đậm (do nhìn thấy trực tiếp)';
+                    return `Theo chuẩn ${stdName}, Hình chiếu cạnh (C) nhìn ${dirStr}. Cạnh bậc/vát nằm bên phải nên thể hiện bằng ${lineType}.`;
+                }
+                if (shape === 'box' && variant === 'hiddenSlot') {
+                    return `Khi nhìn theo hướng C (${dirStr}), trần rãnh đáy nằm bên trong khối nên được biểu diễn bằng nét đứt mảnh nằm ngang.`;
+                }
+                if (shape === 'cylinder' && variant === 'hollow') {
+                    return `Lỗ xuyên tâm nằm bên trong trụ tròn nên trên Hình chiếu cạnh (C) được biểu diễn bằng 2 đường nét đứt mảnh song song đối xứng qua đường tâm.`;
+                }
+            }
+            if (q.targetView === 'top' && shape === 'box' && variant === 'hiddenSlot') {
+                return `Nhìn từ trên xuống (Hướng B), rãnh nằm ở mặt đáy bị che khuất nên 2 cạnh rãnh được vẽ bằng nét đứt mảnh.`;
+            }
+            return `Theo chuẩn ${stdName}, hãy đối chiếu đường bao thấy (nét liền đậm), cạnh khuất (nét đứt mảnh) và đường tâm (nét gạch chấm mảnh) của "${name}".`;
+        }
+
+        function generateQuizQuestion(pool, projection, index) {
+            const item = pool[Math.floor(Math.random() * pool.length)];
+            const dims = {
+                L: 90 + Math.floor(Math.random() * 4) * 10,
+                W: 55 + Math.floor(Math.random() * 3) * 10,
+                H: 65 + Math.floor(Math.random() * 3) * 10,
+                D: 70 + Math.floor(Math.random() * 3) * 10,
+                d: 32 + Math.floor(Math.random() * 2) * 6,
+                a: 40 + Math.floor(Math.random() * 3) * 5
+            };
+
+            const types = [1, 1, 2, 3];
+            const type = types[index % types.length];
+            const viewNames = {
+                front: 'Hình chiếu đứng (Hướng A — từ trước tới)',
+                top: 'Hình chiếu bằng (Hướng B — từ trên xuống)',
+                side: projection === 'first' ? 'Hình chiếu cạnh (Hướng C — từ trái sang)' : 'Hình chiếu cạnh (Hướng C — từ phải sang)'
+            };
+
+            if (type === 1 || type === 2) {
+                const targetView = type === 2 ? 'side' : ['front', 'top', 'side'][Math.floor(Math.random() * 3)];
+                const correctSvg = buildSingleViewSVG(item.shape, item.variant, projection, targetView, dims, 'normal');
+                const distractors = buildDistractorSVGs(item, projection, targetView, dims, correctSvg);
+                const options = shuffleArray([
+                    { svg: correctSvg, isCorrect: true },
+                    ...distractors.map(svg => ({ svg, isCorrect: false }))
+                ]);
+
+                const qObj = {
+                    type,
+                    item,
+                    dims,
+                    projection,
+                    targetView,
+                    prompt: type === 1
+                        ? `Quan sát mô hình 3D bên trái, hãy chọn đúng ${viewNames[targetView]}:`
+                        : `Cho Hình chiếu đứng (A) và Hình chiếu bằng (B) theo chuẩn ${projection === 'first' ? 'TCVN (Góc I)' : 'ANSI (Góc III)'}. Hãy chọn đúng Hình chiếu cạnh (C) đặt vào vị trí dấu "?":`,
+                    options
+                };
+                qObj.explain = buildExplanation(qObj);
+                return qObj;
+            } else {
+                const others = shuffleArray(QUIZ_BANK.filter(x => x.shape !== item.shape || x.variant !== item.variant)).slice(0, 3);
+                const options = shuffleArray([
+                    { title: item.name, desc: item.desc, isCorrect: true },
+                    ...others.map(o => ({ title: o.name, desc: o.desc, isCorrect: false }))
+                ]);
+                const qObj = {
+                    type: 3,
+                    item,
+                    dims,
+                    projection,
+                    targetView: 'iso',
+                    prompt: `Quan sát bản vẽ 03 hình chiếu vuông góc bên trái, hãy cho biết đây là khối vật thể nào?`,
+                    options
+                };
+                qObj.explain = buildExplanation(qObj);
+                return qObj;
+            }
+        }
+
+        function startNewQuiz() {
+            const count = parseInt(document.getElementById('quizCountSel').value, 10) || 10;
+            const level = document.getElementById('quizLevelSel').value;
+            const projection = document.getElementById('quizProjSel').value;
+
+            let pool = QUIZ_BANK;
+            if (level === 'basic') pool = QUIZ_BANK.filter(x => x.level === 'basic');
+            else if (level === 'advanced') pool = QUIZ_BANK.filter(x => x.level === 'advanced');
+
+            quizState.questions = [];
+            for (let i = 0; i < count; i++) {
+                quizState.questions.push(generateQuizQuestion(pool, projection, i));
+            }
+            quizState.currentIndex = 0;
+            quizState.correctCount = 0;
+            quizState.wrongCount = 0;
+            quizState.answered = false;
+            quizState.history = [];
+            quizState.xray = false;
+            document.getElementById('btnQuizXray').classList.remove('active');
+
+            document.getElementById('quizPlayPanel').style.display = 'flex';
+            document.getElementById('quizSummaryPanel').style.display = 'none';
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const q = quizState.questions[quizState.currentIndex];
+            const total = quizState.questions.length;
+            quizState.answered = false;
+            quizState.xray = false;
+            document.getElementById('btnQuizXray').classList.remove('active');
+
+            document.getElementById('quizCounterLabel').textContent = `Câu ${quizState.currentIndex + 1} / ${total}`;
+            document.getElementById('quizStatsLabel').textContent = `Đúng: ${quizState.correctCount} • Sai: ${quizState.wrongCount}`;
+            document.getElementById('headerQuizScore').textContent = `Điểm: ${quizState.correctCount} / ${total}`;
+            document.getElementById('quizProgressFill').style.width = `${((quizState.currentIndex + 1) / total) * 100}%`;
+
+            const badgeMap = {
+                1: 'Dạng 1 • Nhìn 3D → Chọn hình chiếu',
+                2: 'Dạng 2 • Tìm hình chiếu thứ 3',
+                3: 'Dạng 3 • Đọc 3 hình chiếu → Nhận diện khối'
+            };
+            document.getElementById('quizTypeBadge').textContent = badgeMap[q.type];
+            document.getElementById('quizQuestionText').textContent = q.prompt;
+            document.getElementById('quizExplainBox').style.display = 'none';
+
+            const btn2D = document.getElementById('btnQuizView2D');
+            const btn3D = document.getElementById('btnQuizView3D');
+            if (q.type === 1) {
+                btn2D.style.display = 'none';
+                btn3D.style.display = 'none';
+                document.getElementById('quizStageTitle').textContent = 'QUAN SÁT MÔ HÌNH 3D (XOAY TỰ DO)';
+                setQuizStageView('3d');
+                quizState.cam.yaw = 0.62; quizState.cam.pitch = 0.44; quizState.cam.zoom = 1.0;
+                requestAnimationFrame(() => resizeQuiz3DCanvas());
+            } else {
+                btn2D.style.display = 'none';
+                btn3D.style.display = 'none';
+                document.getElementById('quizStageTitle').textContent = q.type === 2 ? 'ĐỀ BÀI 2D: TÌM HÌNH CHIẾU CẠNH (C)' : 'ĐỀ BÀI 2D: ĐỌC 03 HÌNH CHIẾU';
+                renderQuiz2DQuestionSVG(q);
+                setQuizStageView('2d');
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const grid = document.getElementById('quizOptionsGrid');
+            grid.innerHTML = q.options.map((opt, idx) => {
+                const body = opt.svg
+                    ? opt.svg
+                    : `<div class="quiz-opt-title">${opt.title}</div><div class="quiz-opt-desc">${opt.desc}</div>`;
+                return `
+                    <button type="button" class="quiz-option-card" id="quizOpt_${idx}" onclick="selectQuizOption(${idx})">
+                        <span class="quiz-opt-letter">${letters[idx]}</span>
+                        ${body}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectQuizOption(idx) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            const q = quizState.questions[quizState.currentIndex];
+            const chosen = q.options[idx];
+            const isCorrect = chosen.isCorrect;
+
+            if (isCorrect) quizState.correctCount++;
+            else quizState.wrongCount++;
+
+            quizState.history.push({
+                index: quizState.currentIndex + 1,
+                name: q.item.name,
+                type: q.type,
+                isCorrect
+            });
+
+            q.options.forEach((opt, i) => {
+                const el = document.getElementById(`quizOpt_${i}`);
+                el.classList.add('locked');
+                if (opt.isCorrect) el.classList.add('correct');
+                else if (i === idx && !isCorrect) el.classList.add('wrong');
+            });
+
+            const total = quizState.questions.length;
+            document.getElementById('quizStatsLabel').textContent = `Đúng: ${quizState.correctCount} • Sai: ${quizState.wrongCount}`;
+            document.getElementById('headerQuizScore').textContent = `Điểm: ${quizState.correctCount} / ${total}`;
+
+            if (q.type !== 1) {
+                document.getElementById('btnQuizView2D').style.display = 'inline-block';
+                document.getElementById('btnQuizView3D').style.display = 'inline-block';
+            }
+
+            const expBox = document.getElementById('quizExplainBox');
+            expBox.className = 'quiz-explain-box ' + (isCorrect ? 'is-correct' : 'is-wrong');
+            expBox.style.display = 'block';
+            document.getElementById('quizExplainTitle').textContent = isCorrect ? '✓ Chính xác!' : '✗ Chưa chính xác!';
+            document.getElementById('quizExplainTitle').style.color = isCorrect ? '#059669' : '#e11d48';
+            document.getElementById('quizExplainText').textContent = q.explain;
+            document.getElementById('btnQuizNext').textContent =
+                quizState.currentIndex === total - 1 ? 'Xem tổng kết →' : 'Câu tiếp theo →';
+        }
+
+        function inspectQuiz3D() {
+            const q = quizState.questions[quizState.currentIndex];
+            if (!q) return;
+            setQuizStageView('3d');
+            const hasHidden = ['step', 'chamfer', 'hiddenSlot', 'hollow'].includes(q.item.variant);
+            quizState.xray = hasHidden;
+            document.getElementById('btnQuizXray').classList.toggle('active', quizState.xray);
+            requestAnimationFrame(() => {
+                resizeQuiz3DCanvas();
+                animateQuizCameraTo(q.targetView || 'iso');
+            });
+        }
+
+        function nextQuizQuestion() {
+            if (quizState.currentIndex < quizState.questions.length - 1) {
+                quizState.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                renderQuizSummary();
+            }
+        }
+
+        function renderQuizSummary() {
+            document.getElementById('quizPlayPanel').style.display = 'none';
+            document.getElementById('quizSummaryPanel').style.display = 'flex';
+            const total = quizState.questions.length;
+            const pct = Math.round((quizState.correctCount / total) * 100);
+            document.getElementById('summaryScoreText').textContent = `${quizState.correctCount} / ${total} (${pct}%)`;
+
+            let rank = 'Cần luyện thêm — Hãy xoay 3D kết hợp X-Ray để nắm vững quy ước nét vẽ!';
+            if (pct >= 90) rank = 'Xuất sắc! Bạn đọc bản vẽ 3 hình chiếu rất chuẩn xác.';
+            else if (pct >= 70) rank = 'Khá tốt! Chỉ cần lưu ý thêm một vài cạnh khuất.';
+            else if (pct >= 50) rank = 'Đạt yêu cầu — Thử luyện thêm mức Nâng cao nhé!';
+            document.getElementById('summaryRankText').textContent = rank;
+
+            const listEl = document.getElementById('summaryHistoryList');
+            listEl.innerHTML = quizState.history.map(h => `
+                <div class="quiz-history-item">
+                    <span><strong>Câu ${h.index}:</strong> ${h.name}</span>
+                    <span style="font-weight:700;color:${h.isCorrect ? '#059669' : '#e11d48'};">
+                        ${h.isCorrect ? '✓ Đúng' : '✗ Sai'}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        /* =========================================================================
+           7. ĐỒNG BỘ & KHỞI TẠO
+           ========================================================================= */
+        function updateAll() {
+            render2DDrawing();
+            render3DInternal();
+        }
+
+        window.addEventListener('resize', () => {
+            if (state.mode === 'sim') resize3DCanvas();
+            else resizeQuiz3DCanvas();
+        });
+        window.addEventListener('DOMContentLoaded', () => {
+            initUI();
+            init3DInternal();
+            initQuiz3D();
+            updateAll();
+        });
+    </script>
+</body>
+
+</html>
